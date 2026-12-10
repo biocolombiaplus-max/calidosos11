@@ -1,6 +1,19 @@
 # ⚽ Club Deportivo Calidosos Fútbol 11 · Plataforma oficial
 
-Aplicación web profesional (PWA) para la gestión integral del **Club Deportivo Calidosos Fútbol 11** (Bogotá D.C.), con categorías **Veteranos** y **Libre**.
+Aplicación web profesional (PWA) para la gestión integral del **Club Deportivo Calidosos Fútbol 11** (Bogotá D.C.), con categorías **Veteranos** (mayores de 40 años) y **Única** (18 a 39 años).
+
+## Sedes y horarios
+
+| Categoría | Sede | Horario |
+|---|---|---|
+| Veteranos | Sur · Clarelandia - Bosa | Sáb y dom 6:00–8:00 a.m. |
+| Veteranos | Calle 80 · Portal de Cota | Sáb y dom 6:00–8:00 a.m. |
+| Veteranos | Norte · Canchas San Rafael | Sáb y dom 6:00–8:00 a.m. |
+| Veteranos | Marcella | Sáb y dom 6:00–8:00 a.m. |
+| Única | Sur · Clarelandia - Bosa | Sáb y dom 8:00–10:00 a.m. |
+| Única | Norte · Canchas San Rafael | Sáb y dom 8:00–10:00 a.m. |
+
+Se editan en `js/config.js` (`CATEGORIAS[].sedes`).
 
 | Página | Para quién | Qué hace |
 |---|---|---|

@@ -112,7 +112,8 @@
     EPS: ['Sanitas', 'Sura', 'Compensar', 'Nueva EPS', 'Salud Total', 'Famisanar', 'Coosalud', 'Aliansalud', 'Capital Salud', 'Mutual Ser', 'Medimás / otra', 'Régimen especial (FF.MM., Policía, Magisterio, Ecopetrol)', 'No tengo EPS'],
     TALLAS: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
     VINCULACION: ['Socio jugador', 'Socio no jugador / honorario', 'Cuerpo técnico', 'Directivo'],
-    PAGO: ['Nequi', 'Daviplata', 'Transferencia bancaria', 'Bre-B / llave', 'Efectivo', 'Tarjeta'],
+    PAGO: ['Nequi', 'Transferencia bancaria', 'Bre-B / llave', 'Efectivo', 'Tarjeta'],
+    DIAS_ENTRENO: ['Sábados', 'Domingos'],
     DIAS: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
     APOYO: ['Logística de partidos', 'Redes sociales y contenido', 'Finanzas / contabilidad', 'Transporte', 'Salud / primeros auxilios', 'Asesoría jurídica', 'Consecución de patrocinios', 'Eventos y actividades sociales', 'Fotografía / video'],
     PARENTESCO: ['Esposo(a) / Pareja', 'Padre / Madre', 'Hijo(a)', 'Hermano(a)', 'Amigo(a)', 'Otro'],
@@ -152,7 +153,7 @@
 
   /* ───────────────────────── Capa de datos ───────────────────────── */
   // API común: get, set, update, push, remove, on(path, cb) → unsubscribe
-  const LS_KEY = 'calidosos_demo_db_v1';
+  const LS_KEY = 'calidosos_demo_db_v2';
   const LocalDB = {
     _tree: null, _subs: [],
     _load() { if (!this._tree) { try { this._tree = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { this._tree = {}; } } return this._tree; },
@@ -279,10 +280,10 @@
       ['Luis Alberto', 'Pérez Castro', 'Lateral derecho', 'veteranos', 2], ['Jorge Iván', 'Sánchez Ruiz', 'Volante de marca', 'veteranos', 5],
       ['Carlos Mario', 'Ramírez Díaz', 'Volante creativo', 'veteranos', 10], ['William', 'Torres Herrera', 'Delantero centro', 'veteranos', 9],
       ['Fabián', 'Moreno Vargas', 'Extremo izquierdo', 'veteranos', 11], ['Diego', 'Castillo Ortiz', 'Defensa central', 'veteranos', 3],
-      ['Sebastián', 'Gutiérrez Rojas', 'Arquero', 'libre', 12], ['Camilo', 'Jiménez Suárez', 'Lateral izquierdo', 'libre', 6],
-      ['Daniel', 'Hernández Cruz', 'Volante mixto', 'libre', 8], ['Santiago', 'Muñoz Reyes', 'Extremo derecho', 'libre', 7],
-      ['Nicolás', 'Álvarez Mejía', 'Delantero centro', 'libre', 19], ['Mateo', 'Romero Silva', 'Segundo delantero', 'libre', 17],
-      ['Felipe', 'Cárdenas Peña', 'Volante de marca', 'libre', 14], ['Óscar', 'Medina Pardo', 'Defensa central', 'libre', 2]
+      ['Sebastián', 'Gutiérrez Rojas', 'Arquero', 'unica', 12], ['Camilo', 'Jiménez Suárez', 'Lateral izquierdo', 'unica', 6],
+      ['Daniel', 'Hernández Cruz', 'Volante mixto', 'unica', 8], ['Santiago', 'Muñoz Reyes', 'Extremo derecho', 'unica', 7],
+      ['Nicolás', 'Álvarez Mejía', 'Delantero centro', 'unica', 19], ['Mateo', 'Romero Silva', 'Segundo delantero', 'unica', 17],
+      ['Felipe', 'Cárdenas Peña', 'Volante de marca', 'unica', 14], ['Óscar', 'Medina Pardo', 'Defensa central', 'unica', 2]
     ];
     const socios = {};
     const localidades = ['Suba', 'Engativá', 'Usaquén', 'Kennedy', 'Teusaquillo', 'Chapinero', 'Fontibón'];
@@ -292,7 +293,7 @@
       socios[id] = {
         tipoDoc: 'CC', documento: id, nombres: n[0], apellidos: n[1], fechaNacimiento: (vet ? 1975 + (i % 10) : 1994 + (i % 8)) + '-0' + (1 + (i % 9)) + '-1' + (i % 9),
         celular: '300' + String(1000000 + i * 74321).slice(0, 7), email: n[0].split(' ')[0].toLowerCase() + '@correo.com',
-        localidad: localidades[i % localidades.length], barrio: '', categoria: n[3], vinculacion: 'Socio jugador', posicion: n[2], pieHabil: i % 4 ? 'Derecho' : 'Izquierdo',
+        localidad: localidades[i % localidades.length], barrio: '', categoria: n[3], sedeId: (C.sedesDe(n[3])[i % C.sedesDe(n[3]).length] || {}).id || '', vinculacion: 'Socio jugador', posicion: n[2], pieHabil: i % 4 ? 'Derecho' : 'Izquierdo',
         dorsal: n[4], tallaCamiseta: ['M', 'L', 'XL'][i % 3], tallaPantaloneta: ['M', 'L'][i % 2], eps: CAT.EPS[i % 6], rh: CAT.SANGRE[i % 8],
         emergenciaNombre: 'Contacto de ' + n[0].split(' ')[0], emergenciaTelefono: '3109876543', emergenciaParentesco: 'Esposo(a) / Pareja',
         estado: i === 15 ? 'pendiente' : 'activo', creado: Date.now() - (30 - i) * 86400000, radicado: 'CF11-' + id.slice(-5),
@@ -306,14 +307,14 @@
     const partidos = {
       p1: { categoria: 'veteranos', fecha: d(-14), hora: '08:00', rival: 'Real Suba FC', sede: 'Cancha Sintética El Campín', tipo: 'Liga / torneo', torneo: 'Liga Bogotá Veteranos 2026', local: true, estado: 'finalizado', gf: 3, gc: 1,
         eventos: { e1: { tipo: 'gol', jugadorId: ids[5], jugador: 'William Torres', dorsal: 9, minuto: 12 }, e2: { tipo: 'gol', jugadorId: ids[4], jugador: 'Carlos Mario Ramírez', dorsal: 10, minuto: 34 }, e3: { tipo: 'amarilla', jugadorId: ids[3], jugador: 'Jorge Iván Sánchez', dorsal: 5, minuto: 50 }, e4: { tipo: 'gol', jugadorId: ids[5], jugador: 'William Torres', dorsal: 9, minuto: 71 }, e5: { tipo: 'golrival', minuto: 80 } } },
-      p2: { categoria: 'libre', fecha: d(-7), hora: '10:00', rival: 'Deportivo Chapinero', sede: 'Parque Simón Bolívar', tipo: 'Liga / torneo', torneo: 'Torneo Distrital Libre', local: false, estado: 'finalizado', gf: 2, gc: 2,
+      p2: { categoria: 'unica', fecha: d(-7), hora: '10:00', rival: 'Deportivo Chapinero', sede: 'Parque Simón Bolívar', tipo: 'Liga / torneo', torneo: 'Torneo Distrital Única', local: false, estado: 'finalizado', gf: 2, gc: 2,
         eventos: { e1: { tipo: 'gol', jugadorId: ids[12], jugador: 'Nicolás Álvarez', dorsal: 19, minuto: 22 }, e2: { tipo: 'golrival', minuto: 40 }, e3: { tipo: 'roja', jugadorId: ids[15], jugador: 'Óscar Medina', dorsal: 2, minuto: 60 }, e4: { tipo: 'golrival', minuto: 66 }, e5: { tipo: 'gol', jugadorId: ids[13], jugador: 'Mateo Romero', dorsal: 17, minuto: 88 } } },
       p3: { categoria: 'veteranos', fecha: d(4), hora: '08:00', rival: 'Atlético Usaquén', sede: 'Cancha Sintética El Campín', tipo: 'Liga / torneo', torneo: 'Liga Bogotá Veteranos 2026', local: true, estado: 'programado', gf: 0, gc: 0 },
-      p4: { categoria: 'libre', fecha: d(6), hora: '09:30', rival: 'Club Kennedy Unido', sede: 'Polideportivo Kennedy', tipo: 'Amistoso', torneo: '', local: false, estado: 'programado', gf: 0, gc: 0 }
+      p4: { categoria: 'unica', fecha: d(6), hora: '09:30', rival: 'Club Kennedy Unido', sede: 'Polideportivo Kennedy', tipo: 'Amistoso', torneo: '', local: false, estado: 'programado', gf: 0, gc: 0 }
     };
     const entrenamientos = {
-      t1: { categoria: 'todas', fecha: d(2), hora: '19:00', lugar: 'Cancha Sintética Salitre', tema: 'Trabajo físico y definición', duracion: 90 },
-      t2: { categoria: 'veteranos', fecha: d(-5), hora: '19:00', lugar: 'Cancha Sintética Salitre', tema: 'Táctica: salida desde el fondo', duracion: 90, asistencia: { [ids[0]]: true, [ids[1]]: true, [ids[4]]: true, [ids[5]]: true } }
+      t1: { categoria: 'unica', fecha: d(2), hora: '08:00', lugar: 'Norte · Canchas San Rafael', tema: 'Trabajo físico y definición', duracion: 90 },
+      t2: { categoria: 'veteranos', fecha: d(-5), hora: '06:00', lugar: 'Sur · Clarelandia - Bosa', tema: 'Táctica: salida desde el fondo', duracion: 90, asistencia: { [ids[0]]: true, [ids[1]]: true, [ids[4]]: true, [ids[5]]: true } }
     };
     const patrocinadores = {
       s1: { nombre: 'Tu Marca Aquí', nivel: 'titular', descripcion: 'Espacio disponible para patrocinador titular: logo en el pecho de la camiseta, redes y eventos.', beneficio: '', web: '', instagram: '', activo: true, aporte: 0, demo: true },
@@ -427,6 +428,13 @@
     }
   };
 
-  const C = { CFG, HAS_FB, U, CAT, ROLES, PERMS, can, UI, init, DEMO_USERS, DEMO_PASS, db: null, auth: null };
+  /* ── Categorías y sedes ── */
+  const sedesDe = cat => ((CFG.CATEGORIAS || []).find(c => c.id === cat) || {}).sedes || [];
+  const todasSedes = () => (CFG.CATEGORIAS || []).flatMap(c => (c.sedes || []).map(x => Object.assign({ categoria: c.id, catNombre: c.nombre }, x)));
+  const sedeById = id => todasSedes().find(x => x.id === id) || null;
+  const sedeLabel = id => { const x = sedeById(id); return x ? x.zona + (x.zona !== x.nombre ? ' · ' + x.nombre : '') : ''; };
+  const catPorEdad = a => a == null ? '' : a >= (CFG.EDAD_VETERANOS || 40) ? 'veteranos' : a >= (CFG.EDAD_MINIMA || 18) ? 'unica' : '';
+
+  const C = { CFG, HAS_FB, U, CAT, ROLES, PERMS, can, UI, init, DEMO_USERS, DEMO_PASS, db: null, auth: null, sedesDe, todasSedes, sedeById, sedeLabel, catPorEdad };
   window.C = C;
 })();

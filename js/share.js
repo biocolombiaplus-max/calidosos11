@@ -17,7 +17,7 @@
     return '⚽🔥 *CLUB DEPORTIVO CALIDOSOS FÚTBOL 11* 🔥⚽\n\n' +
       'Hola, socio 👋\n' +
       'El club está implementando su *nueva aplicación web oficial* 📲 para organizarnos como un club profesional: ' +
-      'categorías *Veteranos* y *Libre*, partidos, entrenamientos, uniformes, cuotas, estadísticas y beneficios de nuestros patrocinadores.\n\n' +
+      'categorías *Veteranos* (40+) y *Única* (18 a 39 años), sedes y horarios, partidos, entrenamientos, uniformes, cuotas, estadísticas y beneficios de nuestros patrocinadores.\n\n' +
       '📝 Como primer paso necesitamos que diligencies tu *Formulario Oficial de Registro de Socio*. Es fácil y toma unos 5 minutos:\n' +
       '👉 ' + url + '\n\n' +
       '✅ Al finalizar se genera tu ficha de inscripción en PDF.\n' +

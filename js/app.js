@@ -231,7 +231,7 @@
     title: 'Inicio', mod: 'dashboard', sub: () => U.fdate(U.today(), 'long'),
     render(el) {
       const act = App.activos(), pend = App.pendientes();
-      const vet = act.filter(s => s.categoria === 'veteranos').length, lib = act.filter(s => s.categoria === 'libre').length;
+      const vet = act.filter(s => s.categoria === 'veteranos').length, lib = act.filter(s => s.categoria === 'unica').length;
       const ym = U.ym();
       const movs = App.list('movimientos');
       const mesMov = movs.filter(m => (m.fecha || '').slice(0, 7) === ym);
@@ -253,9 +253,9 @@
       if (App.can('usuarios', 'e')) quick.push('<button class="btn btn-ghost" data-q="usuario">' + ico('shield', 'width:18px') + ' Crear usuario</button>');
 
       el.innerHTML =
-        '<div class="card welcome"><div class="stripes"></div><img src="assets/escudo.png" alt=""><div style="position:relative"><div class="muted" style="font-size:13px">¡Hola, ' + esc((S.me.nombre || '').split(' ')[0]) + '! 👋</div><h3>Club Deportivo <span class="grad-text">Calidosos F11</span></h3><div class="row-wrap mt-s"><span class="badge" style="background:' + ROLES[S.rol].color + '22;color:' + ROLES[S.rol].color + '">' + ROLES[S.rol].nombre + '</span><span class="badge">Bogotá D.C.</span><span class="badge b-gold">Veteranos</span><span class="badge b-cyan">Libre</span></div></div></div>' +
+        '<div class="card welcome"><div class="stripes"></div><img src="assets/escudo.png" alt=""><div style="position:relative"><div class="muted" style="font-size:13px">¡Hola, ' + esc((S.me.nombre || '').split(' ')[0]) + '! 👋</div><h3>Club Deportivo <span class="grad-text">Calidosos F11</span></h3><div class="row-wrap mt-s"><span class="badge" style="background:' + ROLES[S.rol].color + '22;color:' + ROLES[S.rol].color + '">' + ROLES[S.rol].nombre + '</span><span class="badge">Bogotá D.C.</span><span class="badge b-gold">Veteranos</span><span class="badge b-cyan">Única</span></div></div></div>' +
         '<div class="grid g4 mt">' +
-        (App.can('socios') ? App.kpi('Socios activos', act.length, '<b style="color:var(--gold)">' + vet + '</b> Veteranos · <b style="color:var(--cyan)">' + lib + '</b> Libre', 'users', '#ff7a1a', true) : '') +
+        (App.can('socios') ? App.kpi('Socios activos', act.length, '<b style="color:var(--gold)">' + vet + '</b> Veteranos · <b style="color:var(--cyan)">' + lib + '</b> Única', 'users', '#ff7a1a', true) : '') +
         (App.can('socios') ? App.kpi('Registros por aprobar', pend.length, pend.length ? '<a href="#/socios/pendientes">Revisar ahora →</a>' : 'Todo al día ✅', 'clock', '#f5a524') : '') +
         (App.can('finanzas') ? App.kpi('Recaudo del mes', U.money(ing), 'Egresos: ' + U.money(egr), 'wallet', '#22c55e') : App.kpi('Jugadores', jugadores.length, 'Plantilla activa', 'ball', '#22c55e')) +
         (App.can('finanzas') ? App.kpi('Saldo en caja', U.money(saldo), morosos + ' socios sin cuota de ' + U.MESES[new Date().getMonth()].toLowerCase(), 'chart', saldo >= 0 ? '#29b6e8' : '#ef4444') : App.kpi('Patrocinadores', sponsors, 'Marcas aliadas activas', 'star', '#29b6e8')) +
@@ -283,7 +283,7 @@
   };
 
   /* ═══════════════════════ SOCIOS ═══════════════════════ */
-  const ui = App.ui.socios = { tab: 'activo', q: '', cat: '', vin: '', linea: '', modo: 'tabla' };
+  const ui = App.ui.socios = { tab: 'activo', q: '', cat: '', sede: '', vin: '', linea: '', modo: 'tabla' };
   App.views.socios = {
     title: 'Socios', mod: 'socios', sub: 'Base de datos oficial del club',
     render(el, args) {
@@ -296,12 +296,14 @@
       el.innerHTML = '<div id="sTabs"></div><div class="filters">' +
         '<input class="search" id="fQ" placeholder="🔍 Buscar por nombre, documento, celular o dorsal…" value="' + esc(ui.q) + '">' +
         '<select id="fCat"><option value="">Todas las categorías</option>' + CFG.CATEGORIAS.map(c => '<option value="' + c.id + '">' + c.nombre + '</option>').join('') + '</select>' +
+        '<select id="fSede"><option value="">Todas las sedes</option>' + C.todasSedes().map(x => '<option value="' + x.id + '">' + esc(x.catNombre + ' · ' + C.sedeLabel(x.id)) + '</option>').join('') + '</select>' +
         '<select id="fVin"><option value="">Toda vinculación</option>' + CAT.VINCULACION.map(v => '<option>' + v + '</option>').join('') + '</select>' +
         '<select id="fLin"><option value="">Todas las líneas</option><option value="ARQ">Arqueros</option><option value="DEF">Defensas</option><option value="MED">Volantes</option><option value="DEL">Delanteros</option></select>' +
         '<div class="tabs" style="margin:0"><button data-m="tabla">☰ Tabla</button><button data-m="tarjetas">▦ Tarjetas</button></div></div><div id="sStats" class="row-wrap mb"></div><div id="sList"></div>';
-      $('#fCat', el).value = ui.cat; $('#fVin', el).value = ui.vin; $('#fLin', el).value = ui.linea;
+      $('#fCat', el).value = ui.cat; $('#fSede', el).value = ui.sede || ''; $('#fVin', el).value = ui.vin; $('#fLin', el).value = ui.linea;
       $('#fQ', el).oninput = U.debounce(e => { ui.q = e.target.value; draw(); }, 200);
       $('#fCat', el).onchange = e => { ui.cat = e.target.value; draw(); };
+      $('#fSede', el).onchange = e => { ui.sede = e.target.value; draw(); };
       $('#fVin', el).onchange = e => { ui.vin = e.target.value; draw(); };
       $('#fLin', el).onchange = e => { ui.linea = e.target.value; draw(); };
       $$('[data-m]', el).forEach(b => b.onclick = () => { ui.modo = b.dataset.m; draw(); });
@@ -311,7 +313,7 @@
 
       function filtered() {
         const q = ui.q.toLowerCase().trim();
-        return App.socios().filter(s => (ui.tab === 'todos' || (s.estado || 'pendiente') === ui.tab) && (!ui.cat || s.categoria === ui.cat) && (!ui.vin || s.vinculacion === ui.vin) && (!ui.linea || CAT.LINEAS[s.posicion] === ui.linea) &&
+        return App.socios().filter(s => (ui.tab === 'todos' || (s.estado || 'pendiente') === ui.tab) && (!ui.cat || s.categoria === ui.cat) && (!ui.sede || s.sedeId === ui.sede) && (!ui.vin || s.vinculacion === ui.vin) && (!ui.linea || CAT.LINEAS[s.posicion] === ui.linea) &&
           (!q || [U.fullName(s), s.documento, s.celular, s.email, s.dorsal, s.numeroSocio].join(' ').toLowerCase().includes(q)))
           .sort((a, b) => ui.tab === 'pendiente' ? (b.creado || 0) - (a.creado || 0) : U.fullName(a).localeCompare(U.fullName(b)));
       }
@@ -345,7 +347,7 @@
       ['Fecha nacimiento', 'fechaNacimiento'], ['Edad', s => U.age(s.fechaNacimiento)], ['Género', 'genero'], ['Ocupación', 'ocupacion'], ['Empresa', 'empresaLabora'],
       ['Celular', 'celular'], ['Teléfono 2', 'telefono2'], ['Email', 'email'], ['Dirección', 'direccion'], ['Barrio', 'barrio'], ['Localidad', 'localidad'], ['Ciudad', 'ciudad'], ['Instagram', 'instagram'],
       ['Vinculación', 'vinculacion'], ['Categoría', s => App.catName(s.categoria)], ['Posición', 'posicion'], ['Posición 2', 'posicion2'], ['Pie hábil', 'pieHabil'], ['Experiencia', 'experiencia'], ['Dorsal', 'dorsal'], ['Dorsal 2', 'dorsal2'], ['Estatura', 'estatura'], ['Peso', 'peso'],
-      ['Días disponibles', s => (s.diasDisponibles || []).join(', ')], ['Horario', 'horario'], ['Clubes anteriores', 'clubesAnteriores'],
+      ['Sede', s => C.sedeLabel(s.sedeId) || s.sede || ''], ['Horario', s => (C.sedeById(s.sedeId) || {}).horario || s.horario || ''], ['Días disponibles', s => (s.diasDisponibles || []).join(', ')], ['Clubes anteriores', 'clubesAnteriores'],
       ['Talla camiseta', 'tallaCamiseta'], ['Talla pantaloneta', 'tallaPantaloneta'], ['Talla calzado', 'tallaCalzado'], ['Nombre camiseta', 'nombreCamiseta'],
       ['EPS', 'eps'], ['RH', 'rh'], ['Prepagada/póliza', 'prepagada'], ['Alergias', 'alergias'], ['Condiciones', 'condiciones'], ['Lesiones', 'lesiones'], ['Medicamentos', 'medicamentos'],
       ['Emergencia nombre', 'emergenciaNombre'], ['Emergencia parentesco', 'emergenciaParentesco'], ['Emergencia teléfono', 'emergenciaTelefono'],
@@ -366,7 +368,7 @@
     const kv = arr => '<dl class="kv">' + arr.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(Array.isArray(v) ? (v.join(', ') || '—') : (v === true ? 'Sí' : v === false ? 'No' : (v == null || v === '' ? '—' : v))) + '</dd></div>').join('') + '</dl>';
     const tabs = [
       ['res', 'Resumen', kv([['Documento', (s.tipoDoc || 'CC') + ' ' + U.num(s.documento)], ['Nacimiento', U.fdate(s.fechaNacimiento) + ' (' + U.age(s.fechaNacimiento) + ' años)'], ['Celular', s.celular], ['Correo', s.email], ['Dirección', s.direccion], ['Barrio / localidad', [s.barrio, s.localidad].filter(Boolean).join(' · ')], ['Ocupación', s.ocupacion], ['Empresa', s.empresaLabora], ['Instagram', s.instagram], ['Radicado', s.radicado], ['Registrado', U.fdatetime(s.creado)], ['N.º de socio', s.numeroSocio]])],
-      ['dep', 'Deportivo', kv([['Vinculación', s.vinculacion], ['Categoría', App.catName(s.categoria)], ['Posición', s.posicion], ['Posición alterna', s.posicion2], ['Pie hábil', s.pieHabil], ['Experiencia', s.experiencia], ['Dorsal', s.dorsal ? '#' + s.dorsal : ''], ['Dorsal alterno', s.dorsal2 ? '#' + s.dorsal2 : ''], ['Estatura', s.estatura ? s.estatura + ' cm' : ''], ['Peso', s.peso ? s.peso + ' kg' : ''], ['Días disponibles', s.diasDisponibles], ['Horario', s.horario], ['Clubes anteriores', s.clubesAnteriores], ['Talla camiseta', s.tallaCamiseta], ['Talla pantaloneta', s.tallaPantaloneta], ['Calzado', s.tallaCalzado], ['Nombre camiseta', s.nombreCamiseta]]) + statsHTML(id)]
+      ['dep', 'Deportivo', kv([['Vinculación', s.vinculacion], ['Categoría', App.catName(s.categoria)], ['Posición', s.posicion], ['Posición alterna', s.posicion2], ['Pie hábil', s.pieHabil], ['Experiencia', s.experiencia], ['Dorsal', s.dorsal ? '#' + s.dorsal : ''], ['Dorsal alterno', s.dorsal2 ? '#' + s.dorsal2 : ''], ['Estatura', s.estatura ? s.estatura + ' cm' : ''], ['Peso', s.peso ? s.peso + ' kg' : ''], ['Sede', C.sedeLabel(s.sedeId) || s.sede], ['Horario', (C.sedeById(s.sedeId) || {}).horario || s.horario], ['Días disponibles', s.diasDisponibles], ['Clubes anteriores', s.clubesAnteriores], ['Talla camiseta', s.tallaCamiseta], ['Talla pantaloneta', s.tallaPantaloneta], ['Calzado', s.tallaCalzado], ['Nombre camiseta', s.nombreCamiseta]]) + statsHTML(id)]
     ];
     if (showSalud) tabs.push(['sal', 'Salud', kv([['EPS', s.eps], ['RH', s.rh], ['Prepagada / póliza', s.prepagada], ['Alergias', s.alergias || 'Ninguna'], ['Condiciones', s.condiciones || 'Ninguna'], ['Lesiones', s.lesiones || 'Ninguna'], ['Medicamentos', s.medicamentos || 'Ninguno'], ['Emergencia', s.emergenciaNombre], ['Parentesco', s.emergenciaParentesco], ['Tel. emergencia', s.emergenciaTelefono]])]);
     tabs.push(['adm', 'Administrativo', kv([['Medio de pago', s.metodoPago], ['Factura electrónica', s.requiereFactura], ['Razón social', s.facturaNombre], ['NIT', s.facturaNit], ['Correo factura', s.facturaEmail], ['Referido por', s.referido], ['Negocio propio', s.tieneNegocio], ['Negocio', s.negocioNombre], ['Sector', s.negocioSector], ['Interés en patrocinar', s.interesPatrocinio], ['Puede apoyar en', s.apoyo], ['Observaciones', s.observaciones], ['Habeas data', s.habeasData], ['Uso de imagen', s.usoImagen], ['Aprobado por', s.aprobadoPor]]) + (App.can('finanzas') ? cuotasSocioHTML(id) : '')]);
@@ -446,7 +448,7 @@
       { k: 'fechaNacimiento', l: 'Nacimiento', t: 'date', req: true }, { k: 'celular', l: 'Celular', req: true, t: 'tel' },
       { k: 'email', l: 'Correo', t: 'email' }, { k: 'localidad', l: 'Localidad', t: 'select', opts: CAT.LOCALIDADES },
       { k: 'direccion', l: 'Dirección', full: true },
-      { k: 'categoria', l: 'Categoría', t: 'select', opts: CFG.CATEGORIAS.map(c => [c.id, c.nombre]), req: true }, { k: 'vinculacion', l: 'Vinculación', t: 'select', opts: CAT.VINCULACION },
+      { k: 'categoria', l: 'Categoría', t: 'select', opts: CFG.CATEGORIAS.map(c => [c.id, c.nombre]), req: true }, { k: 'sedeId', l: 'Sede de entrenamiento', t: 'select', opts: C.todasSedes().map(x => [x.id, x.catNombre + ' · ' + C.sedeLabel(x.id) + ' (' + x.horario.split('· ')[1] + ')']) }, { k: 'vinculacion', l: 'Vinculación', t: 'select', opts: CAT.VINCULACION },
       { k: 'posicion', l: 'Posición', t: 'select', opts: CAT.POSICIONES }, { k: 'posicion2', l: 'Posición alterna', t: 'select', opts: CAT.POSICIONES },
       { k: 'dorsal', l: 'Dorsal', t: 'number', min: 1, max: 99 }, { k: 'pieHabil', l: 'Pie hábil', t: 'select', opts: ['Derecho', 'Izquierdo', 'Ambidiestro'] },
       { k: 'tallaCamiseta', l: 'Talla camiseta', t: 'select', opts: CAT.TALLAS }, { k: 'tallaPantaloneta', l: 'Talla pantaloneta', t: 'select', opts: CAT.TALLAS },

@@ -223,7 +223,7 @@
 
   function portafolioMsg(empresa) {
     const act = App.activos().length;
-    return '⚽🔥 *PORTAFOLIO DE PATROCINIO 2026*\n*Club Deportivo Calidosos Fútbol 11* · Bogotá D.C.\n\n' + (empresa ? 'Queremos que *' + empresa + '* juegue con nosotros. ' : '') + 'Somos un club con ' + (act ? act + ' socios activos en ' : '') + 'categorías *Veteranos* y *Libre*, presencia en torneos de Bogotá, redes sociales y una app propia donde nuestros socios conocen y usan los beneficios de nuestros aliados.\n\n' +
+    return '⚽🔥 *PORTAFOLIO DE PATROCINIO 2026*\n*Club Deportivo Calidosos Fútbol 11* · Bogotá D.C.\n\n' + (empresa ? 'Queremos que *' + empresa + '* juegue con nosotros. ' : '') + 'Somos un club con ' + (act ? act + ' socios activos en ' : '') + 'categorías *Veteranos* y *Única*, sedes en el sur, norte y occidente de Bogotá, presencia en torneos de Bogotá, redes sociales y una app propia donde nuestros socios conocen y usan los beneficios de nuestros aliados.\n\n' +
       PAQUETES.map(k => '⭐ *' + k.nombre.toUpperCase() + '*\n' + k.items.map(i => '   • ' + i).join('\n')).join('\n\n') +
       '\n\n📲 Conversemos y armamos un plan a la medida de tu marca.\n🧡💙 #SomosCalidosos';
   }

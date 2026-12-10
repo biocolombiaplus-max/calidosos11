@@ -37,16 +37,33 @@
     box.innerHTML = CAT[box.dataset.opts].map(o => '<label class="chip-opt"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + U.esc(o) + '"' + (o === box.dataset.def ? ' checked' : '') + '><span>' + U.esc(o) + '</span></label>').join('');
   });
   $('#catCards').innerHTML = CFG.CATEGORIAS.map(c =>
-    '<label class="cat-card"><input type="radio" name="categoria" value="' + c.id + '"><div class="in"><b style="color:' + c.color + '">' + U.esc(c.nombre) + '</b><span>' + U.esc(c.id === 'veteranos' ? 'Para socios de ' + CFG.EDAD_VETERANOS + ' años o más' : c.desc) + '</span></div><span class="sug badge b-orange hidden" data-sug="' + c.id + '">Sugerida</span></label>').join('');
+    '<label class="cat-card" data-cat="' + c.id + '"><input type="radio" name="categoria" value="' + c.id + '"><div class="in"><b style="color:' + c.color + '">' + U.esc(c.nombre) + '</b><span>' + U.esc(c.desc) + ' · ' + (c.sedes || []).length + ' sedes</span></div><span class="sug badge b-orange hidden" data-sug="' + c.id + '">Según su edad</span></label>').join('');
 
+  function renderSedes() {
+    const c = form.querySelector('input[name=categoria]:checked');
+    const prev = (form.querySelector('input[name=sedeId]:checked') || {}).value;
+    const list = c ? C.sedesDe(c.value) : [];
+    $('#sedeCards').innerHTML = list.length ? list.map(x =>
+      '<label class="sede-card"><input type="radio" name="sedeId" value="' + x.id + '"' + (x.id === prev ? ' checked' : '') + '><div class="in"><span class="pin">📍</span><div><div class="z">' + U.esc(x.zona) + '</div><b>' + U.esc(x.nombre) + '</b><small>🗓 ' + U.esc(x.horario) + '</small></div></div></label>').join('')
+      : '<div class="sede-empty" style="grid-column:1/-1">Primero indique su fecha de nacimiento (paso 1) para ver las sedes y horarios de su categoría.</div>';
+  }
   function suggestCategory() {
     const a = U.age(form.fechaNacimiento.value);
     $$('[data-sug]').forEach(b => b.classList.add('hidden'));
-    if (a == null) return;
-    const id = a >= CFG.EDAD_VETERANOS ? 'veteranos' : 'libre';
-    const b = $('[data-sug="' + id + '"]'); if (b) b.classList.remove('hidden');
-    if (!form.querySelector('input[name=categoria]:checked')) { const r = form.querySelector('input[name=categoria][value="' + id + '"]'); if (r) r.checked = true; }
+    const id = C.catPorEdad(a);
+    $$('#catCards input[name=categoria]').forEach(r => {
+      const off = !!id && r.value !== id;
+      r.disabled = off; r.closest('.cat-card').classList.toggle('off', off);
+      if (off && r.checked) r.checked = false;
+    });
+    if (id) {
+      const b = $('[data-sug="' + id + '"]'); if (b) b.classList.remove('hidden');
+      const r = form.querySelector('input[name=categoria][value="' + id + '"]'); if (r) r.checked = true;
+    }
+    renderSedes();
   }
+  $('#catCards').addEventListener('change', renderSedes);
+  renderSedes();
   form.fechaNacimiento.addEventListener('change', suggestCategory);
 
   const toggle = (sel, cls, on) => $$(cls, form).forEach(e => e.classList.toggle('hidden', !on));
@@ -112,6 +129,8 @@
     o.apoyo = $$('input[name=apoyo]:checked', form).map(i => i.value);
     const v = form.querySelector('input[name=vinculacion]:checked'); o.vinculacion = v ? v.value : '';
     const c = form.querySelector('input[name=categoria]:checked'); o.categoria = c ? c.value : '';
+    const sd = form.querySelector('input[name=sedeId]:checked'); o.sedeId = sd ? sd.value : '';
+    const sx = C.sedeById(o.sedeId); o.sede = sx ? C.sedeLabel(o.sedeId) : ''; o.horario = sx ? sx.horario : '';
     delete o.categoria_; return o;
   }
   function fill(o) {
@@ -124,6 +143,7 @@
     });
     $('#reqFact').dispatchEvent(new Event('change')); $('#tieneNeg').dispatchEvent(new Event('change'));
     suggestCategory();
+    if (o && o.sedeId) { const r = form.querySelector('input[name=sedeId][value="' + o.sedeId + '"]'); if (r) r.checked = true; }
   }
   const saveDraft = U.debounce(() => { const d = collect(); d._foto = foto; d._step = cur; try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { } }, 400);
   form.addEventListener('input', saveDraft); form.addEventListener('change', saveDraft);
@@ -148,7 +168,8 @@
     if (cur === 0) {
       d.documento = U.onlyDigits(d.documento); form.documento.value = d.documento;
       if (d.documento.length < 5) return err(form.documento, 'Número de documento no válido');
-      const a = U.age(d.fechaNacimiento); if (a == null || a < 10 || a > 95) return err(form.fechaNacimiento, 'Revise la fecha de nacimiento');
+      const a = U.age(d.fechaNacimiento); if (a == null || a > 95) return err(form.fechaNacimiento, 'Revise la fecha de nacimiento');
+      if (a < (CFG.EDAD_MINIMA || 18)) return err(form.fechaNacimiento, 'La edad mínima para inscribirse es ' + (CFG.EDAD_MINIMA || 18) + ' años');
     }
     if (cur === 1) {
       if (U.onlyDigits(d.celular).length < 10) return err(form.celular, 'El celular debe tener 10 dígitos');
@@ -156,7 +177,9 @@
     }
     if (cur === 2) {
       if (!d.vinculacion) { UI.toast('Seleccione el tipo de vinculación', 'warn'); return false; }
-      if (!d.categoria) { UI.toast('Seleccione su categoría: Veteranos o Libre', 'warn'); $('#catCards').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+      if (!d.categoria) { UI.toast('Seleccione su categoría: Veteranos o Única', 'warn'); $('#catCards').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+      if (C.catPorEdad(U.age(d.fechaNacimiento)) !== d.categoria) { UI.toast('La categoría no corresponde a su edad', 'warn'); return false; }
+      if (!d.sedeId) { UI.toast('Seleccione la sede donde entrenará', 'warn'); $('#sedeCards').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
     }
     if (cur === 3 && U.onlyDigits(d.emergenciaTelefono).length < 7) return err(form.emergenciaTelefono, 'Teléfono de emergencia no válido');
     if (cur === 5) {

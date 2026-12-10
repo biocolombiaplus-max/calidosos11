@@ -9,17 +9,17 @@
 <meta property="og:title" content="Registro Oficial de Socios · Calidosos Fútbol 11">
 <meta property="og:description" content="Nueva app del club. Diligencia y firma tu formulario de socio en 5 minutos.">
 <meta property="og:url" content="https://biocolombiaplus-max.github.io/calidosos11/registro.html">
-<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg">
-<meta property="og:image:secure_url" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg">
+<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
+<meta property="og:image:secure_url" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Escudo del Club Deportivo Calidosos Fútbol 11">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg">
+<meta name="twitter:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Registro Oficial de Socios · Club Deportivo Calidosos Fútbol 11</title>
-<meta name="description" content="Formulario oficial de registro de socios del Club Deportivo Calidosos Fútbol 11 · Bogotá. Categorías Veteranos y Libre.">
+<meta name="description" content="Formulario oficial de registro de socios del Club Deportivo Calidosos Fútbol 11 · Bogotá. Categorías Veteranos (40+) y Única (18 a 39 años).">
 <meta name="theme-color" content="#0a1630">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -75,6 +75,20 @@ body{padding-bottom:120px}
 .cat-card .in span{font-size:14px;color:var(--muted)}
 .cat-card input:checked+.in{border-color:var(--orange);background:#fff6ee;box-shadow:0 0 0 4px rgba(255,122,26,.15)}
 .cat-card .sug{position:absolute;top:10px;left:16px}
+.cat-card.off{opacity:.45;cursor:not-allowed}
+.cat-hint{font-size:14px;color:var(--muted);margin-top:10px}
+.sede-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sede-card{position:relative;cursor:pointer}
+.sede-card input{position:absolute;opacity:0}
+.sede-card .in{border:2px solid #c9d2e2;border-radius:14px;padding:14px 16px;background:#fff;transition:.15s;height:100%;display:flex;gap:12px;align-items:flex-start}
+.sede-card .pin{font-size:22px;line-height:1}
+.sede-card .z{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.sede-card b{display:block;font-size:16.5px;color:var(--text);margin:2px 0}
+.sede-card small{font-size:13.5px;color:var(--muted)}
+.sede-card input:checked+.in{border-color:var(--orange);background:#fff6ee;box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+.field label.sede-card{display:block;text-transform:none;letter-spacing:0;margin:0;font-size:inherit;font-weight:inherit;color:inherit}
+.sede-empty{padding:14px;border:1.5px dashed #c9d2e2;border-radius:14px;color:var(--muted);font-size:14.5px;text-align:center}
+@media(max-width:560px){.sede-cards{grid-template-columns:1fr}}
 
 /* Revisión y firma */
 .review{display:flex;gap:14px;align-items:center;background:#f6f8fc;border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -126,7 +140,7 @@ footer.foot{text-align:center;color:var(--dim);font-size:13px;padding:28px 0 10p
     <div>
       <div class="kick">Club Deportivo · Bogotá D.C.</div>
       <h1>Registro oficial<br>de socios 2026</h1>
-      <p>Calidosos Fútbol 11 · Categorías Veteranos y Libre</p>
+      <p>Calidosos Fútbol 11 · Categorías Veteranos y Única</p>
     </div>
   </div>
   <div class="top-line"></div>
@@ -200,6 +214,10 @@ footer.foot{text-align:center;color:var(--dim);font-size:13px;padding:28px 0 10p
       <div class="field"><label>Tipo de vinculación <b class="req">*</b></label><div class="chips" data-radio="vinculacion" data-opts="VINCULACION" data-def="Socio jugador"></div></div>
       <div class="sub-h">Categoría</div>
       <div class="cat-cards" id="catCards"></div>
+      <div class="cat-hint" id="catHint">La categoría se asigna según su edad: <b>Veteranos</b> 40 años o más · <b>Única</b> de 18 a 39 años.</div>
+      <div class="sub-h">Sede y horario de entrenamiento</div>
+      <div class="field full"><label>Sede donde entrenará <b class="req">*</b></label><div class="sede-cards" id="sedeCards"></div></div>
+      <div class="field full mt-s"><label>Días que puede asistir</label><div class="chips" data-multi="diasDisponibles" data-opts="DIAS_ENTRENO"></div></div>
       <div class="sub-h">Juego</div>
       <div class="form-grid">
         <div class="field"><label>Posición principal <b class="req">*</b></label><select name="posicion" required data-opts="POSICIONES"></select></div>
@@ -210,8 +228,6 @@ footer.foot{text-align:center;color:var(--dim);font-size:13px;padding:28px 0 10p
         <div class="field"><label>Dorsal alternativo</label><input name="dorsal2" type="number" min="1" max="99" inputmode="numeric" placeholder="Por si el primero está ocupado"></div>
         <div class="field"><label>Estatura (cm)</label><input name="estatura" type="number" min="120" max="230" inputmode="numeric" placeholder="Ej: 175"></div>
         <div class="field"><label>Peso (kg)</label><input name="peso" type="number" min="35" max="200" inputmode="numeric" placeholder="Ej: 78"></div>
-        <div class="field full"><label>Días disponibles para entrenar</label><div class="chips" data-multi="diasDisponibles" data-opts="DIAS"></div></div>
-        <div class="field"><label>Horario preferido</label><select name="horario"><option value="">Seleccione…</option><option>Mañana</option><option>Tarde</option><option>Noche</option><option>Cualquiera</option></select></div>
         <div class="field"><label>Clubes / torneos anteriores</label><input name="clubesAnteriores" placeholder="Opcional"></div>
       </div>
       <div class="sub-h">Uniforme y dotación</div>

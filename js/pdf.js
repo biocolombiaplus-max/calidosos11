@@ -50,7 +50,7 @@
         doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(200, 212, 235);
         doc.text((CFG.CLUB.ciudad || 'Bogotá D.C.') + ' · Colombia' + (CFG.CLUB.nit ? '  ·  NIT ' + CFG.CLUB.nit : ''), M + 36, 29.5);
         doc.setTextColor(...GOLD); doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
-        doc.text('CATEGORÍAS VETERANOS · LIBRE', M + 36, 35.5, { charSpace: 0.5 });
+        doc.text('CATEGORÍAS VETERANOS · ÚNICA', M + 36, 35.5, { charSpace: 0.5 });
       } else {
         doc.addImage(escudoData, 'PNG', M, 2.5, 14, 17);
         doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
@@ -199,7 +199,8 @@
       ['Tipo de vinculación', s.vinculacion], ['Categoría', cat], ['Posición principal', s.posicion],
       ['Posición alternativa', s.posicion2], ['Pie hábil', s.pieHabil], ['Experiencia', s.experiencia],
       ['Dorsal preferido', s.dorsal ? '#' + s.dorsal : '—'], ['Dorsal alternativo', s.dorsal2 ? '#' + s.dorsal2 : '—'], ['Estatura / peso', (s.estatura ? s.estatura + ' cm' : '—') + '  /  ' + (s.peso ? s.peso + ' kg' : '—')],
-      ['Días disponibles para entrenar', s.diasDisponibles, 2], ['Horario preferido', s.horario],
+      ['Sede de entrenamiento', (window.C.sedeLabel(s.sedeId) || s.sede || '—'), 1], ['Horario de entrenamiento', ((window.C.sedeById(s.sedeId) || {}).horario || s.horario || '—'), 2],
+      ['Días que puede asistir', s.diasDisponibles, 3],
       ['Clubes o torneos anteriores', s.clubesAnteriores, 3],
       ['Talla camiseta / pantaloneta', (s.tallaCamiseta || '—') + '  /  ' + (s.tallaPantaloneta || '—')], ['Talla de calzado', s.tallaCalzado], ['Nombre en la camiseta', s.nombreCamiseta]
     ]);

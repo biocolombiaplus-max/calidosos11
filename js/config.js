@@ -38,10 +38,25 @@ window.CALIDOSOS_CONFIG = {
 
   // ── Categorías ──
   CATEGORIAS: [
-    { id: "veteranos", nombre: "Veteranos", desc: "Mayores de 35 años", color: "#f5a524" },
-    { id: "libre",     nombre: "Libre",     desc: "Categoría abierta",   color: "#29b6e8" }
+    {
+      id: "veteranos", nombre: "Veteranos", desc: "Mayores de 40 años", edad: "40+", color: "#f5a524",
+      sedes: [
+        { id: "vet-sur",    zona: "Sur",      nombre: "Clarelandia - Bosa",    horario: "Sábados y domingos · 6:00 a 8:00 a.m." },
+        { id: "vet-80",     zona: "Calle 80", nombre: "Portal de Cota",        horario: "Sábados y domingos · 6:00 a 8:00 a.m." },
+        { id: "vet-norte",  zona: "Norte",    nombre: "Canchas San Rafael",    horario: "Sábados y domingos · 6:00 a 8:00 a.m." },
+        { id: "vet-marcella", zona: "Marcella", nombre: "Marcella",            horario: "Sábados y domingos · 6:00 a 8:00 a.m." }
+      ]
+    },
+    {
+      id: "unica", nombre: "Única", desc: "Entre 18 y 39 años", edad: "18–39", color: "#29b6e8",
+      sedes: [
+        { id: "uni-sur",   zona: "Sur",   nombre: "Clarelandia - Bosa", horario: "Sábados y domingos · 8:00 a 10:00 a.m." },
+        { id: "uni-norte", zona: "Norte", nombre: "Canchas San Rafael", horario: "Sábados y domingos · 8:00 a 10:00 a.m." }
+      ]
+    }
   ],
-  EDAD_VETERANOS: 35,
+  EDAD_VETERANOS: 40,   // desde esta edad: Veteranos
+  EDAD_MINIMA: 18,      // edad mínima para inscribirse (categoría Única 18–39)
 
   // ── Finanzas (valores por defecto, editables desde Configuración) ──
   FINANZAS: {

@@ -209,10 +209,10 @@
         $$('[data-ed]', el).forEach(b => b.onclick = () => form(Object.assign({ id: b.dataset.ed }, S.data.entrenamientos[b.dataset.ed])));
       };
       function form(t) {
-        const isNew = !t; t = t || { categoria: 'todas', fecha: U.today(), hora: '19:00', duracion: 90, entrenador: S.rol === 'entrenador' ? S.me.nombre : '' };
+        const isNew = !t; t = t || { categoria: 'veteranos', fecha: U.today(), hora: '06:00', duracion: 90, entrenador: S.rol === 'entrenador' ? S.me.nombre : '' };
         UI.modal({
           title: isNew ? 'Nueva sesión de entrenamiento' : 'Editar sesión',
-          body: UI.formHTML([{ k: 'categoria', l: 'Categoría', t: 'select', opts: catOpts(true), ph: false }, { k: 'entrenador', l: 'Entrenador a cargo' }, { k: 'fecha', l: 'Fecha', t: 'date', req: true }, { k: 'hora', l: 'Hora', t: 'time', req: true }, { k: 'lugar', l: 'Lugar / cancha', req: true }, { k: 'duracion', l: 'Duración (min)', t: 'number', min: 15 }, { k: 'tema', l: 'Objetivo / tema de la sesión', full: true, ph: 'Ej: Trabajo físico y definición' }, { k: 'plan', l: 'Plan de trabajo', t: 'textarea', full: true, rows: 4, ph: 'Calentamiento, parte principal, vuelta a la calma…' }], t),
+          body: UI.formHTML([{ k: 'categoria', l: 'Categoría', t: 'select', opts: catOpts(true), ph: false }, { k: 'entrenador', l: 'Entrenador a cargo' }, { k: 'fecha', l: 'Fecha', t: 'date', req: true }, { k: 'hora', l: 'Hora', t: 'time', req: true }, { k: 'lugar', l: 'Sede / cancha', t: 'select', req: true, opts: [...new Set(C.todasSedes().map(x => C.sedeLabel(x.id)))].concat(t.lugar && !C.todasSedes().some(x => C.sedeLabel(x.id) === t.lugar) ? [t.lugar] : []).concat(['Otra cancha']) }, { k: 'duracion', l: 'Duración (min)', t: 'number', min: 15 }, { k: 'tema', l: 'Objetivo / tema de la sesión', full: true, ph: 'Ej: Trabajo físico y definición' }, { k: 'plan', l: 'Plan de trabajo', t: 'textarea', full: true, rows: 4, ph: 'Calentamiento, parte principal, vuelta a la calma…' }], t),
           actions: [{ label: 'Cancelar' }].concat(!isNew && S.rol === 'admin' ? [{ label: 'Eliminar', cls: 'btn-danger', onClick: async () => { if (!await UI.confirm('¿Eliminar esta sesión?', { danger: true, ok: 'Eliminar' })) return false; await C.db.remove('entrenamientos/' + t.id); } }] : []).concat([{
             label: 'Guardar', cls: 'btn-primary', onClick: async ov => {
               if (!UI.validate(ov)) return false; const d = UI.readForm(ov);
