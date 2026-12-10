@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plataforma del Club · Calidosos Fútbol 11</title>
+<meta name="theme-color" content="#060d1f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calidosos F11">
+<meta property="og:title" content="Plataforma oficial · Calidosos Fútbol 11">
+<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pitch-bg">
+
+<!-- Cargando -->
+<div id="boot" class="boot"><img src="assets/escudo.png" alt=""><div class="spinner"></div></div>
+
+<!-- Ingreso -->
+<section id="login" class="auth hidden">
+  <div class="auth-card card">
+    <img src="assets/escudo.png" alt="Escudo Calidosos" class="auth-logo">
+    <div class="kick">Plataforma oficial</div>
+    <h1>Calidosos <span class="grad-text">Fútbol 11</span></h1>
+    <p class="muted">Ingresa con el usuario asignado por la administración del club.</p>
+    <form id="loginForm" class="mt" autocomplete="on">
+      <div class="field"><label>Correo electrónico</label><input name="email" type="email" required autocomplete="username" placeholder="usuario@correo.com"></div>
+      <div class="field mt"><label>Contraseña</label><input name="pass" type="password" required autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-lg btn-block mt" type="submit">Ingresar</button>
+      <button class="btn btn-ghost btn-block mt-s" type="button" id="forgotBtn">¿Olvidaste tu contraseña?</button>
+    </form>
+    <div id="demoLogin" class="hidden mt">
+      <div class="demo-banner">Modo demostración · contraseña de todos: <b>calidosos11</b></div>
+      <div class="demo-users" id="demoUsers"></div>
+    </div>
+    <div id="setupBox" class="hidden mt">
+      <div class="demo-banner">Primera vez: aún no existe un administrador. Crea la cuenta del administrador principal del club.</div>
+      <button class="btn btn-cyan btn-block mt-s" id="setupBtn">Crear administrador principal</button>
+    </div>
+    <div class="auth-links"><a href="registro.html">📝 Registro de socios</a> · <a href="index.html">Portal del club</a></div>
+  </div>
+</section>
+
+<!-- Aplicación -->
+<div id="shell" class="shell hidden">
+  <aside id="side" class="side">
+    <div class="brand"><img src="assets/escudo.png" alt=""><div><b>CALIDOSOS</b><span>Fútbol 11 · Bogotá</span></div></div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot">
+      <div class="me" id="me"></div>
+      <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn">Cerrar sesión</button>
+    </div>
+  </aside>
+  <div class="side-ov" id="sideOv"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+      <div class="tb-title"><h2 id="viewTitle">Inicio</h2><span id="viewSub" class="muted"></span></div>
+      <div class="tb-actions" id="tbActions"></div>
+    </header>
+    <div id="demoBar" class="demo-banner hidden" style="margin:0 22px 8px">Modo demostración: datos de ejemplo guardados solo en este navegador. Conecte Firebase para usar en producción (ver README).</div>
+    <section id="view" class="view"></section>
+  </main>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/share.js"></script>
+<script src="js/pdf.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/app.js"></script>
+<script src="js/app-deportivo.js"></script>
+<script src="js/app-gestion.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

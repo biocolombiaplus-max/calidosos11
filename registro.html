@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro Oficial de Socios · Club Deportivo Calidosos Fútbol 11</title>
+<meta name="description" content="Formulario oficial de registro de socios del Club Deportivo Calidosos Fútbol 11 · Bogotá. Categorías Veteranos y Libre.">
+<meta name="theme-color" content="#0a1630">
+<!-- Vista previa al compartir por WhatsApp (muestra el escudo) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calidosos Fútbol 11">
+<meta property="og:title" content="📝 Registro Oficial de Socios · Calidosos Fútbol 11">
+<meta property="og:description" content="Nueva aplicación web del club. Diligencia y firma tu formulario de socio en 5 minutos.">
+<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://biocolombiaplus-max.github.io/calidosos11/registro.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<style>
+body{padding-bottom:120px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+/* Encabezado: franja azul elegante con el escudo */
+.top{background:linear-gradient(135deg,#0a1630 0%,#13244a 70%);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-40px;top:0;bottom:0;width:240px;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,122,26,.55) 26px 36px,transparent 36px 50px,rgba(41,182,232,.5) 50px 54px);opacity:.55}
+.top .wrap{display:flex;gap:18px;align-items:center;padding-top:22px;padding-bottom:22px;position:relative;z-index:1}
+.top img{width:96px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.top .kick{font-family:var(--display);color:#7fd6f7;letter-spacing:2px;font-weight:700;font-size:14px;text-transform:uppercase}
+.top h1{font-size:34px;line-height:1;text-transform:uppercase;color:#fff}
+.top p{color:#c8d4ec;margin-top:6px;font-size:15px}
+.top-line{height:5px;background:linear-gradient(90deg,var(--orange) 0 60%,var(--cyan) 60% 100%)}
+@media(max-width:520px){.top img{width:74px}.top h1{font-size:27px}}
+
+.intro h2{font-size:28px;text-transform:uppercase;color:#0a1630}
+.intro ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px}
+.intro li{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--muted)}
+.intro li b{display:block;color:var(--text);font-size:16px;margin-bottom:2px}
+@media(max-width:560px){.intro ul{grid-template-columns:1fr}}
+
+.stepper{position:sticky;top:0;z-index:20;background:rgba(243,245,250,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0;margin:14px 0 18px}
+.stepper .bar{height:8px;background:#e2e8f2;border-radius:99px;overflow:hidden}
+.stepper .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s}
+.stepper .lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.stepper .lbl b{color:#0a1630;font-family:var(--display);font-size:20px;letter-spacing:.5px;text-transform:uppercase}
+
+.step{display:none;animation:fade .3s}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step h2{font-size:28px;text-transform:uppercase;display:flex;gap:12px;align-items:center;color:#0a1630}
+.step h2 .n{display:inline-flex;width:38px;height:38px;border-radius:11px;background:var(--grad);color:#1a0d00;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto}
+.step .lead{color:var(--muted);margin:6px 0 18px;font-size:15.5px}
+.sub-h{font-family:var(--display);font-size:18px;letter-spacing:1px;text-transform:uppercase;color:#c25a0c;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.photo-up{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.photo-up .ph{width:96px;height:116px;border-radius:16px;border:2px dashed #b9c4d8;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:32px;overflow:hidden;cursor:pointer;background:#f6f8fc;flex:0 0 auto}
+.photo-up .ph img{width:100%;height:100%;object-fit:cover}
+
+.cat-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-card{position:relative;cursor:pointer}
+.cat-card input{position:absolute;opacity:0}
+.cat-card .in{border:2px solid #c9d2e2;border-radius:16px;padding:32px 16px 16px;background:#fff;transition:.15s;height:100%}
+.cat-card .in b{font-family:var(--display);font-size:26px;text-transform:uppercase;display:block}
+.cat-card .in span{font-size:14px;color:var(--muted)}
+.cat-card input:checked+.in{border-color:var(--orange);background:#fff6ee;box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+.cat-card .sug{position:absolute;top:10px;left:16px}
+
+/* Revisión y firma */
+.review{display:flex;gap:14px;align-items:center;background:#f6f8fc;border:1px solid var(--line);border-radius:16px;padding:16px}
+.review .ic{font-size:34px}
+.clauses{display:grid;gap:10px}
+.clause{border:1.5px solid #d5dcea;border-radius:14px;padding:14px;background:#fff;transition:.15s}
+.clause.ok{border-color:rgba(34,197,94,.6);background:#f3fcf6}
+.clause .check span{font-size:15px;color:var(--text)}
+.clause .check b{display:block;color:#0a1630;font-size:15.5px;margin-bottom:2px}
+.clause .check small{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#fff1e6;color:#b44708;margin-left:4px}
+.clause .check small.opt{background:#eef2f8;color:#4a5a78}
+.clause details{margin:8px 0 0 30px}
+.clause summary{cursor:pointer;color:#1d7fb8;font-size:14px;font-weight:600}
+.clause details p{font-size:14px;line-height:1.65;color:#33435f;margin-top:8px;text-align:justify}
+.clause.invalid{border-color:var(--red);background:#fff5f5}
+.sig-wrap{border:2px dashed #b9c4d8;border-radius:16px;background:#fff;position:relative;touch-action:none}
+.sig-wrap canvas{width:100%;height:190px;display:block;border-radius:14px}
+.sig-wrap .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#94a3b8;font-size:15px;pointer-events:none}
+.sig-wrap .line{position:absolute;left:24px;right:24px;bottom:44px;border-bottom:1.5px solid #cbd5e1;pointer-events:none}
+.sig-wrap .x{position:absolute;left:24px;bottom:48px;color:#94a3b8;font-size:20px;pointer-events:none}
+.sig-meta{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -20px rgba(13,26,51,.4)}
+.navbar .wrap{display:flex;gap:10px}
+.navbar .btn{flex:1;padding:16px;font-size:16px}
+.navbar .btn-primary{flex:2}
+
+.done{text-align:center;padding:24px 18px}
+.done .seal{width:120px;margin:0 auto 10px}
+.done h2{font-size:34px;text-transform:uppercase;color:#0a1630}
+.receipt{max-width:460px;margin:16px auto;border-radius:18px;overflow:hidden;border:1px solid var(--line2);text-align:left;background:#fff}
+.receipt .hd{background:linear-gradient(135deg,#0a1630,#13244a);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.receipt .hd b{font-family:var(--display);font-size:18px;letter-spacing:1px}
+.receipt .row2{display:flex;justify-content:space-between;gap:10px;padding:11px 18px;border-top:1px solid var(--line);font-size:15px}
+.receipt .row2 span{color:var(--muted)}
+.receipt .row2 b{text-align:right}
+.receipt .rad{font-family:var(--display);font-size:26px;color:#c25a0c;letter-spacing:1px}
+.done .actions{display:grid;gap:12px;max-width:460px;margin:18px auto 0}
+.done .actions .btn{padding:17px;font-size:16.5px}
+.sent-ok{display:inline-flex;gap:8px;align-items:center;background:#ecfdf3;color:#15803d;border:1px solid #bbf7d0;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+footer.foot{text-align:center;color:var(--dim);font-size:13px;padding:28px 0 10px}
+</style>
+</head>
+<body class="light">
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/escudo.png" alt="Escudo Club Deportivo Calidosos Fútbol 11">
+    <div>
+      <div class="kick">Club Deportivo · Bogotá D.C.</div>
+      <h1>Registro oficial<br>de socios 2026</h1>
+      <p>Calidosos Fútbol 11 · Categorías Veteranos y Libre</p>
+    </div>
+  </div>
+  <div class="top-line"></div>
+</header>
+
+<main class="wrap" id="app">
+  <div id="demoNote" class="demo-banner mt hidden">⚠️ Modo demostración: los registros se guardan solo en este dispositivo. El administrador debe conectar Firebase (ver README) antes de enviar el link a los socios.</div>
+
+  <!-- Introducción -->
+  <section id="intro" class="card intro mt">
+    <h2>¡Bienvenido a la nueva app del club! ⚽</h2>
+    <p class="muted mt-s" style="line-height:1.65;font-size:16px">Estamos organizando el club como una institución deportiva profesional. Con este formulario actualizamos tu información <b>deportiva, de salud, administrativa y financiera</b> para la nueva plataforma digital de Calidosos Fútbol 11.</p>
+    <ul>
+      <li><b>⏱ 5 minutos</b>6 pasos cortos y sencillos</li>
+      <li><b>✍️ Firma digital</b>Firmas tu formulario PDF desde el celular</li>
+      <li><b>🔒 Datos protegidos</b>Ley 1581 de 2012 · Habeas Data</li>
+    </ul>
+    <div class="row-wrap">
+      <button class="btn btn-primary btn-lg grow" id="startBtn">Comenzar registro →</button>
+      <button class="btn btn-wa btn-lg" id="inviteBtn" title="Enviar este formulario a otro socio">Compartir con otro socio</button>
+    </div>
+    <p id="draftNote" class="dim mt-s hidden" style="font-size:14px">Tienes un registro sin terminar en este dispositivo. Continuarás donde ibas.</p>
+  </section>
+
+  <!-- Formulario por pasos -->
+  <form id="form" class="hidden" novalidate autocomplete="on">
+    <div class="stepper"><div class="lbl"><b id="stepTitle">Datos personales</b><span id="stepCount">Paso 1 de 6</span></div><div class="bar"><i id="stepBar"></i></div></div>
+
+    <!-- PASO 1 -->
+    <section class="step card" data-title="Datos personales">
+      <h2><span class="n">1</span>Datos personales</h2>
+      <p class="lead">Tal como aparecen en tu documento de identidad.</p>
+      <div class="photo-up">
+        <label class="ph" id="photoBox" for="fotoIn">📷</label>
+        <div><b>Foto tipo documento</b><div class="muted" style="font-size:14px">Opcional, recomendada para tu carné de socio. De frente y con fondo claro.</div>
+          <label for="fotoIn" class="btn btn-ghost btn-sm mt-s">Subir o tomar foto</label>
+          <input type="file" id="fotoIn" accept="image/*" class="hidden"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Nombres <b class="req">*</b></label><input name="nombres" required autocomplete="given-name" placeholder="Ej: Juan Carlos"></div>
+        <div class="field"><label>Apellidos <b class="req">*</b></label><input name="apellidos" required autocomplete="family-name" placeholder="Ej: Pérez Gómez"></div>
+        <div class="field"><label>Tipo de documento <b class="req">*</b></label><select name="tipoDoc" required data-opts="TIPOS_DOC" data-def="CC"></select></div>
+        <div class="field"><label>Número de documento <b class="req">*</b></label><input name="documento" required inputmode="numeric" placeholder="Sin puntos ni espacios"></div>
+        <div class="field"><label>Fecha de nacimiento <b class="req">*</b></label><input type="date" name="fechaNacimiento" required max="2015-12-31"></div>
+        <div class="field"><label>Género</label><select name="genero"><option value="">Seleccione…</option><option>Masculino</option><option>Femenino</option><option>Otro / prefiero no decir</option></select></div>
+        <div class="field"><label>Ocupación / profesión</label><input name="ocupacion" placeholder="Ej: Ingeniero, comerciante…"></div>
+        <div class="field"><label>Empresa donde labora</label><input name="empresaLabora" placeholder="Opcional"></div>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="step card" data-title="Contacto">
+      <h2><span class="n">2</span>Contacto y ubicación</h2>
+      <p class="lead">Para comunicarnos contigo y organizar convocatorias y logística.</p>
+      <div class="form-grid">
+        <div class="field"><label>Celular / WhatsApp <b class="req">*</b></label><input name="celular" required type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567"></div>
+        <div class="field"><label>Teléfono alterno</label><input name="telefono2" type="tel" inputmode="tel" placeholder="Opcional"></div>
+        <div class="field full"><label>Correo electrónico <b class="req">*</b></label><input name="email" required type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"><small>Será tu usuario para ingresar a la app del club.</small></div>
+        <div class="field full"><label>Dirección de residencia</label><input name="direccion" autocomplete="street-address" placeholder="Ej: Calle 127 # 45-20, apto 301"></div>
+        <div class="field"><label>Barrio</label><input name="barrio" placeholder="Ej: Colina Campestre"></div>
+        <div class="field"><label>Localidad <b class="req">*</b></label><select name="localidad" required data-opts="LOCALIDADES"></select></div>
+        <div class="field"><label>Ciudad</label><input name="ciudad" value="Bogotá D.C."></div>
+        <div class="field"><label>Instagram</label><input name="instagram" placeholder="@usuario (opcional)"></div>
+      </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="step card" data-title="Perfil deportivo">
+      <h2><span class="n">3</span>Perfil deportivo</h2>
+      <p class="lead">Nos ayuda a armar las plantillas, convocatorias y la dotación.</p>
+      <div class="field"><label>Tipo de vinculación <b class="req">*</b></label><div class="chips" data-radio="vinculacion" data-opts="VINCULACION" data-def="Socio jugador"></div></div>
+      <div class="sub-h">Categoría</div>
+      <div class="cat-cards" id="catCards"></div>
+      <div class="sub-h">Juego</div>
+      <div class="form-grid">
+        <div class="field"><label>Posición principal <b class="req">*</b></label><select name="posicion" required data-opts="POSICIONES"></select></div>
+        <div class="field"><label>Posición alternativa</label><select name="posicion2" data-opts="POSICIONES"></select></div>
+        <div class="field"><label>Pie hábil</label><select name="pieHabil"><option value="">Seleccione…</option><option>Derecho</option><option>Izquierdo</option><option>Ambidiestro</option></select></div>
+        <div class="field"><label>Experiencia jugando</label><select name="experiencia"><option value="">Seleccione…</option><option>Menos de 2 años</option><option>2 a 5 años</option><option>5 a 10 años</option><option>Más de 10 años</option></select></div>
+        <div class="field"><label>Dorsal preferido</label><input name="dorsal" type="number" min="1" max="99" inputmode="numeric" placeholder="1 – 99"></div>
+        <div class="field"><label>Dorsal alternativo</label><input name="dorsal2" type="number" min="1" max="99" inputmode="numeric" placeholder="Por si el primero está ocupado"></div>
+        <div class="field"><label>Estatura (cm)</label><input name="estatura" type="number" min="120" max="230" inputmode="numeric" placeholder="Ej: 175"></div>
+        <div class="field"><label>Peso (kg)</label><input name="peso" type="number" min="35" max="200" inputmode="numeric" placeholder="Ej: 78"></div>
+        <div class="field full"><label>Días disponibles para entrenar</label><div class="chips" data-multi="diasDisponibles" data-opts="DIAS"></div></div>
+        <div class="field"><label>Horario preferido</label><select name="horario"><option value="">Seleccione…</option><option>Mañana</option><option>Tarde</option><option>Noche</option><option>Cualquiera</option></select></div>
+        <div class="field"><label>Clubes / torneos anteriores</label><input name="clubesAnteriores" placeholder="Opcional"></div>
+      </div>
+      <div class="sub-h">Uniforme y dotación</div>
+      <div class="form-grid">
+        <div class="field"><label>Talla camiseta <b class="req">*</b></label><select name="tallaCamiseta" required data-opts="TALLAS"></select></div>
+        <div class="field"><label>Talla pantaloneta <b class="req">*</b></label><select name="tallaPantaloneta" required data-opts="TALLAS"></select></div>
+        <div class="field"><label>Talla de calzado</label><input name="tallaCalzado" inputmode="decimal" placeholder="Ej: 41"></div>
+        <div class="field"><label>Nombre en la camiseta</label><input name="nombreCamiseta" maxlength="14" placeholder="Ej: PÉREZ"></div>
+      </div>
+    </section>
+
+    <!-- PASO 4 -->
+    <section class="step card" data-title="Salud y emergencia">
+      <h2><span class="n">4</span>Salud y emergencia</h2>
+      <p class="lead">Información confidencial, solo para atenderte bien ante cualquier situación en la cancha.</p>
+      <div class="form-grid">
+        <div class="field"><label>EPS <b class="req">*</b></label><select name="eps" required data-opts="EPS"></select></div>
+        <div class="field"><label>Grupo sanguíneo (RH) <b class="req">*</b></label><select name="rh" required data-opts="SANGRE"><option>No sé</option></select></div>
+        <div class="field full"><label>Medicina prepagada / póliza de accidentes</label><input name="prepagada" placeholder="Ej: Colsanitas, póliza Sura… (opcional)"></div>
+        <div class="field full"><label>Alergias</label><input name="alergias" placeholder="Medicamentos, alimentos, picaduras… o “Ninguna”"></div>
+        <div class="field full"><label>Condiciones médicas</label><input name="condiciones" placeholder="Hipertensión, asma, diabetes, cardíacas… o “Ninguna”"></div>
+        <div class="field"><label>Lesiones o cirugías (últimos 12 meses)</label><input name="lesiones" placeholder="Opcional"></div>
+        <div class="field"><label>Medicamentos permanentes</label><input name="medicamentos" placeholder="Opcional"></div>
+        <div class="field full"><label>¿Valoración médica deportiva en el último año?</label><select name="valoracionMedica"><option value="">Seleccione…</option><option>Sí</option><option>No</option></select><small>Recomendada para todos los socios, en especial categoría Veteranos.</small></div>
+      </div>
+      <div class="sub-h">Contacto de emergencia</div>
+      <div class="form-grid">
+        <div class="field full"><label>Nombre completo <b class="req">*</b></label><input name="emergenciaNombre" required placeholder="¿A quién llamamos?"></div>
+        <div class="field"><label>Parentesco <b class="req">*</b></label><select name="emergenciaParentesco" required data-opts="PARENTESCO"></select></div>
+        <div class="field"><label>Teléfono <b class="req">*</b></label><input name="emergenciaTelefono" required type="tel" inputmode="tel" placeholder="300 123 4567"></div>
+      </div>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="step card" data-title="Administrativo y financiero">
+      <h2><span class="n">5</span>Administrativo y financiero</h2>
+      <p class="lead">Para organizar cuotas, facturación y alianzas del club.</p>
+      <div class="form-grid">
+        <div class="field"><label>Medio de pago preferido <b class="req">*</b></label><select name="metodoPago" required data-opts="PAGO"></select></div>
+        <div class="field"><label>¿Requiere factura electrónica?</label><select name="requiereFactura" id="reqFact"><option>No</option><option>Sí</option></select></div>
+        <div class="field full fact hidden"><label>Razón social / nombre para facturar</label><input name="facturaNombre"></div>
+        <div class="field fact hidden"><label>NIT / documento</label><input name="facturaNit" inputmode="numeric"></div>
+        <div class="field fact hidden"><label>Correo para factura</label><input name="facturaEmail" type="email"></div>
+        <div class="field full"><label>¿Cómo conociste el club? / ¿Quién te refirió?</label><input name="referido" placeholder="Ej: Me invitó Carlos Ramírez"></div>
+      </div>
+      <div class="sub-h">Red empresarial y patrocinios</div>
+      <div class="form-grid">
+        <div class="field"><label>¿Tienes empresa o negocio propio?</label><select name="tieneNegocio" id="tieneNeg"><option>No</option><option>Sí</option></select></div>
+        <div class="field neg hidden"><label>Nombre del negocio</label><input name="negocioNombre"></div>
+        <div class="field neg hidden"><label>Sector / actividad</label><input name="negocioSector" placeholder="Ej: Salud, construcción, alimentos…"></div>
+        <div class="field neg hidden"><label>¿Le interesaría patrocinar o hacer alianza?</label><select name="interesPatrocinio"><option value="">Seleccione…</option><option>Sí, me interesa</option><option>Tal vez, quiero más información</option><option>No por ahora</option></select></div>
+        <div class="field full"><label>¿En qué podrías apoyar al club?</label><div class="chips" data-multi="apoyo" data-opts="APOYO"></div></div>
+        <div class="field full"><label>Observaciones o sugerencias</label><textarea name="observaciones" rows="3" placeholder="Opcional"></textarea></div>
+      </div>
+    </section>
+
+    <!-- PASO 6 -->
+    <section class="step card" data-title="Revisar y firmar">
+      <h2><span class="n">6</span>Revisa y firma tu formulario</h2>
+      <p class="lead">Último paso. Revisa tu formulario, acepta los términos y firma con tu dedo. Al firmar, el formulario PDF queda firmado y se envía el soporte al WhatsApp del club.</p>
+
+      <div class="review"><div class="ic">📄</div><div class="grow"><b style="font-size:16px">Tu formulario en PDF</b><div class="muted" style="font-size:14px">Revisa que tus datos estén correctos antes de firmar.</div></div><button type="button" class="btn btn-ghost" id="previewBtn">Ver formulario</button></div>
+
+      <div class="sub-h">Términos, exoneración y autorizaciones</div>
+      <div class="row between mb" style="flex-wrap:wrap;gap:8px"><span class="muted" style="font-size:14px">Toca <b>“Leer cláusula completa”</b> para ver el texto legal.</span><button type="button" class="btn btn-outline btn-sm" id="acceptAll">✔ Aceptar todas</button></div>
+      <div class="clauses" id="clauses"></div>
+
+      <div class="sub-h">Firma digital <b class="req">*</b></div>
+      <div class="sig-wrap" id="sigWrap"><canvas id="sig"></canvas><span class="x">✕</span><div class="line"></div><div class="hint" id="sigHint">Firma aquí con tu dedo o el mouse</div></div>
+      <div class="row between mt-s" style="flex-wrap:wrap;gap:8px"><span class="sig-meta" id="sigMeta">Tu firma se estampará en el formulario PDF.</span><button type="button" class="btn btn-ghost btn-sm" id="sigClear">Borrar y firmar de nuevo</button></div>
+    </section>
+  </form>
+
+  <!-- Confirmación -->
+  <section id="done" class="hidden">
+    <div class="card done">
+      <img class="seal" src="assets/escudo.png" alt="">
+      <h2>¡Formulario firmado!</h2>
+      <p class="muted" style="font-size:16px" id="doneName"></p>
+      <div class="receipt">
+        <div class="hd"><b>SOPORTE DE REGISTRO</b><span style="font-size:13px;color:#7fd6f7">Calidosos F11</span></div>
+        <div class="row2"><span>Radicado</span><b class="rad" id="doneRad"></b></div>
+        <div class="row2"><span>Fecha y hora de firma</span><b id="doneFecha"></b></div>
+        <div class="row2"><span>Código de verificación</span><b id="doneCode"></b></div>
+        <div class="row2"><span>Estado</span><b style="color:#c25a0c">Pendiente de aprobación</b></div>
+      </div>
+      <div id="sentNote" class="hidden"><span class="sent-ok">✔ Soporte enviado al WhatsApp del club</span></div>
+      <p class="muted" style="max-width:500px;margin:12px auto 0;line-height:1.65;font-size:15px">Tu información quedó guardada en la base de datos del club. Para completar el soporte, envía también el <b>PDF firmado</b> al WhatsApp del club.</p>
+      <div class="actions">
+        <button class="btn btn-wa" id="waPdfBtn">📎 Enviar PDF firmado por WhatsApp</button>
+        <button class="btn btn-primary" id="waMsgBtn">💬 Enviar soporte (radicado y fecha) al club</button>
+        <button class="btn btn-ghost" id="pdfBtn">⬇️ Descargar mi formulario PDF</button>
+        <button class="btn btn-outline" id="invite2Btn">Invitar a otro socio</button>
+        <button class="btn btn-ghost btn-sm" id="newBtn" style="justify-self:center">Registrar a otra persona en este celular</button>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">© Club Deportivo Calidosos Fútbol 11 · Bogotá D.C.<br>Plataforma oficial del club · Tus datos están protegidos (Ley 1581 de 2012)</footer>
+</main>
+
+<nav class="navbar hidden" id="navbar"><div class="wrap">
+  <button class="btn btn-ghost" id="prevBtn" type="button">← Atrás</button>
+  <button class="btn btn-primary" id="nextBtn" type="button">Siguiente →</button>
+</div></nav>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/share.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/registro.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

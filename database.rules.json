@@ -1,0 +1,59 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "config": {
+      "publico": {
+        ".read": true,
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin')"
+      }
+    },
+    "usuarios": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin'))",
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin') || (auth != null && auth.uid == $uid && !root.child('config').child('publico').child('bootstrap').exists() && newData.child('rol').val() == 'admin')"
+      }
+    },
+    "socios": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero' || root.child('usuarios').child(auth.uid).child('rol').val() == 'asistente' || root.child('usuarios').child(auth.uid).child('rol').val() == 'entrenador')",
+      "$id": {
+        ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero' || root.child('usuarios').child(auth.uid).child('rol').val() == 'asistente' || root.child('usuarios').child(auth.uid).child('rol').val() == 'entrenador') || (auth != null && root.child('usuarios').child(auth.uid).child('socioId').val() == $id)",
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director') || (!data.exists() && newData.child('estado').val() == 'pendiente' && newData.child('documento').val() == $id && newData.child('habeasData').val() == true && newData.child('exoneracion').val() == true)",
+        ".validate": "newData.hasChildren(['nombres','apellidos','documento'])",
+        "inscripcionPagada": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')"
+        }
+      }
+    },
+    "partidos": {
+      ".read": true,
+      ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director' || root.child('usuarios').child(auth.uid).child('rol').val() == 'entrenador' || root.child('usuarios').child(auth.uid).child('rol').val() == 'asistente')"
+    },
+    "entrenamientos": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true",
+      ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director' || root.child('usuarios').child(auth.uid).child('rol').val() == 'entrenador' || root.child('usuarios').child(auth.uid).child('rol').val() == 'asistente')"
+    },
+    "patrocinadores": {
+      ".read": true,
+      ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')"
+    },
+    "finanzas": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')",
+      ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')"
+    },
+    "cuotas": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')",
+      ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero')",
+      "$id": {
+        ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero') || (auth != null && root.child('usuarios').child(auth.uid).child('socioId').val() == $id)"
+      }
+    },
+    "auditoria": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin')",
+      "$k": {
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('activo').val() == true && (root.child('usuarios').child(auth.uid).child('rol').val() == 'admin' || root.child('usuarios').child(auth.uid).child('rol').val() == 'director' || root.child('usuarios').child(auth.uid).child('rol').val() == 'financiero' || root.child('usuarios').child(auth.uid).child('rol').val() == 'asistente' || root.child('usuarios').child(auth.uid).child('rol').val() == 'entrenador') && !data.exists()"
+      }
+    }
+  }
+}
