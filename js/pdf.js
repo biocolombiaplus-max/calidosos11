@@ -280,10 +280,10 @@
       doc.setFillColor(...ORANGE); doc.rect(M, H - 13.3, 22, 0.9, 'F');
       doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...GREY);
       doc.text('Club Deportivo Calidosos Fútbol 11 · ' + (CFG.CLUB.ciudad || 'Bogotá D.C.') + ' · Generado el ' + new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) + ' · Radicado ' + (s.radicado || '') + (s.codigoVerificacion ? ' · Verif. ' + s.codigoVerificacion : ''), M, H - 8.5);
-      if (s.radicado === 'BORRADOR') {
+      if (s.radicado === 'BORRADOR' || !window.C.HAS_FB) {
         try { doc.setGState(new doc.GState({ opacity: 0.12 })); } catch (e) { }
         doc.setTextColor(220, 38, 38); doc.setFont('helvetica', 'bold'); doc.setFontSize(80);
-        doc.text('BORRADOR', W / 2, H / 2 + 20, { align: 'center', angle: 35 });
+        doc.text(s.radicado === 'BORRADOR' ? 'BORRADOR' : 'PRUEBA', W / 2, H / 2 + 20, { align: 'center', angle: 35 });
         try { doc.setGState(new doc.GState({ opacity: 1 })); } catch (e) { }
         doc.setFontSize(7);
       }

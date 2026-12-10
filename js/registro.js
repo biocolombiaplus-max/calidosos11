@@ -222,7 +222,7 @@
   const fechaFirma = d => new Date(d.firmadoEn).toLocaleString('es-CO', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   function soporteMsg(d) {
     const cat = (CFG.CATEGORIAS.find(c => c.id === d.categoria) || {}).nombre || '';
-    return '✅ *FORMULARIO DE SOCIO FIRMADO*\n' +
+    return (C.HAS_FB ? '' : '🧪 *[PRUEBA – NO VÁLIDO]*\n') + '✅ *FORMULARIO DE SOCIO FIRMADO*\n' +
       '*Club Deportivo Calidosos Fútbol 11*\n' +
       '━━━━━━━━━━━━━━━━\n' +
       '📄 Radicado: *' + d.radicado + '*\n' +
@@ -248,9 +248,10 @@
     d.codigoVerificacion = await verifCode([d.radicado, d.documento, d.firmadoEn, d.firma.length].join('|'));
     d.firmaElectronica = { fecha: d.firmadoEn, codigo: d.codigoVerificacion, dispositivo: navigator.userAgent.slice(0, 160), aceptaciones: C.LEGAL.CLAUSULAS.filter(c => d[c.id]).map(c => c.id) };
     try {
-      await C.db.create('socios/' + d.documento, d);
+      // Versión de prueba (sin Firebase): no se guarda nada, solo se muestra el flujo completo
+      if (C.HAS_FB) await C.db.create('socios/' + d.documento, d);
       saved = d; localStorage.removeItem(DRAFT);
-      try { localStorage.setItem(SENT, JSON.stringify(d)); } catch (e) { }
+      if (C.HAS_FB) try { localStorage.setItem(SENT, JSON.stringify(d)); } catch (e) { }
       done(d);
       const url = U.waLink(clubPhone, soporteMsg(d));
       if (win && !win.closed) { win.location.href = url; } else { window.open(url, '_blank'); }

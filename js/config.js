@@ -29,7 +29,7 @@ window.CALIDOSOS_CONFIG = {
     fundacion: "",                     // ej. "2015"
     nit: "",                           // ej. "901.234.567-8"
     email: "",                         // correo oficial del club
-    whatsappAdmin: "",                 // ej. "573001234567" (con indicativo 57, sin +)
+    whatsappAdmin: "573019072327",     // WhatsApp oficial del club (con indicativo 57, sin +)
     instagram: "",                     // ej. "calidososf11"
     sede: "Bogotá D.C.",
     // URL pública donde quedará publicada la app (GitHub Pages o dominio propio)
