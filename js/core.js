@@ -111,7 +111,7 @@
     SANGRE: ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'],
     EPS: ['Sanitas', 'Sura', 'Compensar', 'Nueva EPS', 'Salud Total', 'Famisanar', 'Coosalud', 'Aliansalud', 'Capital Salud', 'Mutual Ser', 'Medimás / otra', 'Régimen especial (FF.MM., Policía, Magisterio, Ecopetrol)', 'No tengo EPS'],
     TALLAS: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
-    VINCULACION: ['Socio jugador', 'Socio no jugador / honorario', 'Cuerpo técnico', 'Directivo'],
+    VINCULACION: ['Socio jugador', 'Profesor', 'Socio no jugador / honorario', 'Cuerpo técnico', 'Directivo'],
     PAGO: ['Nequi', 'Transferencia bancaria', 'Bre-B / llave', 'Efectivo', 'Tarjeta'],
     DIAS_ENTRENO: ['Sábados', 'Domingos'],
     DIAS: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],

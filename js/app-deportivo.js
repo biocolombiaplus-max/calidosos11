@@ -7,7 +7,7 @@
   const C = window.C, App = window.App; const { U, UI, CAT, CFG } = C; const S = App.S;
   const $ = U.$, $$ = U.$$, esc = U.esc, ico = App.ico;
   const catOpts = (todas) => (todas ? [['todas', 'Todas']] : []).concat(CFG.CATEGORIAS.map(c => [c.id, c.nombre]));
-  const plantel = cat => App.activos().filter(s => (!cat || cat === 'todas' || s.categoria === cat) && s.vinculacion !== 'Socio no jugador / honorario').sort((a, b) => (Number(a.dorsal) || 999) - (Number(b.dorsal) || 999));
+  const plantel = cat => App.activos().filter(s => (!cat || cat === 'todas' || s.categoria === cat) && !['Socio no jugador / honorario', 'Profesor', 'Cuerpo técnico', 'Directivo'].includes(s.vinculacion)).sort((a, b) => (Number(a.dorsal) || 999) - (Number(b.dorsal) || 999));
   const shortName = s => (s.nombres || '').split(' ')[0] + ' ' + (s.apellidos || '').split(' ')[0];
 
   /* ═══════════════════════ PARTIDOS ═══════════════════════ */

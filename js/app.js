@@ -238,7 +238,7 @@
       const ing = mesMov.filter(m => m.tipo === 'ingreso').reduce((a, m) => a + (+m.monto || 0), 0);
       const egr = mesMov.filter(m => m.tipo === 'egreso').reduce((a, m) => a + (+m.monto || 0), 0);
       const saldo = movs.reduce((a, m) => a + (m.tipo === 'ingreso' ? 1 : -1) * (+m.monto || 0), 0);
-      const jugadores = act.filter(s => s.vinculacion !== 'Socio no jugador / honorario');
+      const jugadores = act.filter(s => !['Socio no jugador / honorario', 'Profesor', 'Cuerpo técnico', 'Directivo'].includes(s.vinculacion));
       const morosos = App.can('finanzas') ? act.filter(s => !App.pagadoMes(s.id, ym)).length : 0;
       const sponsors = App.list('patrocinadores').filter(p => p.activo && !p.demo).length;
       const prox = App.list('partidos').filter(p => p.estado !== 'finalizado' && p.fecha >= U.today()).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))[0];

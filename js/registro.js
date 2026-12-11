@@ -47,10 +47,22 @@
       '<label class="sede-card"><input type="radio" name="sedeId" value="' + x.id + '"' + (x.id === prev ? ' checked' : '') + '><div class="in"><span class="pin">📍</span><div><div class="z">' + U.esc(x.zona) + '</div><b>' + U.esc(x.nombre) + '</b><small>🗓 ' + U.esc(x.horario) + '</small></div></div></label>').join('')
       : '<div class="sede-empty" style="grid-column:1/-1">Primero indique su fecha de nacimiento (paso 1) para ver las sedes y horarios de su categoría.</div>';
   }
+  const esProfesor = () => (form.querySelector('input[name=vinculacion]:checked') || {}).value === 'Profesor';
+  function applyPerfil() {
+    const prof = esProfesor();
+    $$('.solo-jug', form).forEach(e => e.classList.toggle('hidden', prof));
+    form.posicion.required = !prof;
+    $('#catTitle').textContent = prof ? 'Categoría que dirige' : 'Categoría';
+    $('#catHint').innerHTML = prof ? 'Seleccione la categoría a la que dictará los entrenamientos.' : 'La categoría se asigna según su edad: <b>Veteranos</b> 40 años o más · <b>Única</b> de 18 a 39 años.';
+    $('#sedeLbl').innerHTML = (prof ? 'Sede donde dirigirá' : 'Sede donde entrenará') + ' <b class="req">*</b>';
+    suggestCategory();
+  }
+  form.addEventListener('change', e => { if (e.target.name === 'vinculacion') applyPerfil(); });
   function suggestCategory() {
     const a = U.age(form.fechaNacimiento.value);
     $$('[data-sug]').forEach(b => b.classList.add('hidden'));
-    const id = C.catPorEdad(a);
+    const id = esProfesor() ? '' : C.catPorEdad(a);
+    if (!id) $$('#catCards input[name=categoria]').forEach(r => { r.disabled = false; r.closest('.cat-card').classList.remove('off'); });
     $$('#catCards input[name=categoria]').forEach(r => {
       const off = !!id && r.value !== id;
       r.disabled = off; r.closest('.cat-card').classList.toggle('off', off);
@@ -142,7 +154,7 @@
       els[0].value = v;
     });
     $('#reqFact').dispatchEvent(new Event('change')); $('#tieneNeg').dispatchEvent(new Event('change'));
-    suggestCategory();
+    applyPerfil();
     if (o && o.sedeId) { const r = form.querySelector('input[name=sedeId][value="' + o.sedeId + '"]'); if (r) r.checked = true; }
   }
   const saveDraft = U.debounce(() => { const d = collect(); d._foto = foto; d._step = cur; try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { } }, 400);
@@ -176,9 +188,9 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return err(form.email, 'Correo electrónico no válido');
     }
     if (cur === 2) {
-      if (!d.vinculacion) { UI.toast('Seleccione el tipo de vinculación', 'warn'); return false; }
+      if (!d.vinculacion) { UI.toast('Seleccione su perfil: Socio jugador o Profesor', 'warn'); return false; }
       if (!d.categoria) { UI.toast('Seleccione su categoría: Veteranos o Única', 'warn'); $('#catCards').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
-      if (C.catPorEdad(U.age(d.fechaNacimiento)) !== d.categoria) { UI.toast('La categoría no corresponde a su edad', 'warn'); return false; }
+      if (d.vinculacion !== 'Profesor' && C.catPorEdad(U.age(d.fechaNacimiento)) !== d.categoria) { UI.toast('La categoría no corresponde a su edad', 'warn'); return false; }
       if (!d.sedeId) { UI.toast('Seleccione la sede donde entrenará', 'warn'); $('#sedeCards').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
     }
     if (cur === 3 && U.onlyDigits(d.emergenciaTelefono).length < 7) return err(form.emergenciaTelefono, 'Teléfono de emergencia no válido');

@@ -9,14 +9,14 @@
 <meta property="og:title" content="Registro Oficial de Socios · Calidosos Fútbol 11">
 <meta property="og:description" content="Nueva app del club. Diligencia y firma tu formulario de socio en 5 minutos.">
 <meta property="og:url" content="https://biocolombiaplus-max.github.io/calidosos11/registro.html">
-<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
-<meta property="og:image:secure_url" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
+<meta property="og:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=4">
+<meta property="og:image:secure_url" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Escudo del Club Deportivo Calidosos Fútbol 11">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=3">
+<meta name="twitter:image" content="https://biocolombiaplus-max.github.io/calidosos11/assets/og-calidosos.jpg?v=4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Registro Oficial de Socios · Club Deportivo Calidosos Fútbol 11</title>
 <meta name="description" content="Formulario oficial de registro de socios del Club Deportivo Calidosos Fútbol 11 · Bogotá. Categorías Veteranos (40+) y Única (18 a 39 años).">
@@ -76,6 +76,17 @@ body{padding-bottom:120px}
 .cat-card input:checked+.in{border-color:var(--orange);background:#fff6ee;box-shadow:0 0 0 4px rgba(255,122,26,.15)}
 .cat-card .sug{position:absolute;top:10px;left:16px}
 .cat-card.off{opacity:.45;cursor:not-allowed}
+.perfil-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field label.perfil-card,.perfil-card{display:block;position:relative;cursor:pointer;text-transform:none;letter-spacing:0;margin:0;font-weight:inherit;color:inherit;min-width:0}
+.perfil-card input{position:absolute;opacity:0}
+.perfil-card .in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;border:2px solid #c9d2e2;border-radius:18px;padding:20px 10px 16px;background:#fff;transition:.15s;height:100%}
+.perfil-card .ic{width:58px;height:58px;border-radius:16px;background:#f1f4fa;display:grid;place-items:center;font-size:28px;transition:.15s}
+.perfil-card b{display:block;font-size:18px;color:var(--text);line-height:1.2}
+.perfil-card small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.perfil-card .ok{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid #c9d2e2;display:grid;place-items:center;color:transparent;font-weight:900;font-size:13px}
+.perfil-card input:checked+.in{border-color:var(--orange);background:#fff6ee;box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+.perfil-card input:checked+.in .ic{background:linear-gradient(135deg,#ff7a1a,#f5a524);transform:scale(1.05)}
+.perfil-card input:checked+.in .ok{background:var(--orange);border-color:var(--orange);color:#fff}
 .cat-hint{font-size:14px;color:var(--muted);margin-top:10px}
 .sede-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sede-card{position:relative;cursor:pointer}
@@ -211,15 +222,19 @@ footer.foot{text-align:center;color:var(--dim);font-size:13px;padding:28px 0 10p
     <section class="step card" data-title="Perfil deportivo">
       <h2><span class="n">3</span>Perfil deportivo</h2>
       <p class="lead">Nos ayuda a armar las plantillas, convocatorias y la dotación.</p>
-      <div class="field"><label>Tipo de vinculación <b class="req">*</b></label><div class="chips" data-radio="vinculacion" data-opts="VINCULACION" data-def="Socio jugador"></div></div>
-      <div class="sub-h">Categoría</div>
+      <div class="sub-h">¿Con qué perfil se registra? <b class="req">*</b></div>
+      <div class="perfil-cards">
+        <label class="perfil-card"><input type="radio" name="vinculacion" value="Socio jugador" checked><div class="in"><span class="ic">⚽</span><div><b>Socio jugador</b><small>Juego en el club</small></div><span class="ok">✓</span></div></label>
+        <label class="perfil-card"><input type="radio" name="vinculacion" value="Profesor"><div class="in"><span class="ic">📋</span><div><b>Profesor</b><small>Dirijo entrenamientos</small></div><span class="ok">✓</span></div></label>
+      </div>
+      <div class="sub-h" id="catTitle">Categoría</div>
       <div class="cat-cards" id="catCards"></div>
       <div class="cat-hint" id="catHint">La categoría se asigna según su edad: <b>Veteranos</b> 40 años o más · <b>Única</b> de 18 a 39 años.</div>
       <div class="sub-h">Sede y horario de entrenamiento</div>
-      <div class="field full"><label>Sede donde entrenará <b class="req">*</b></label><div class="sede-cards" id="sedeCards"></div></div>
+      <div class="field full"><label id="sedeLbl">Sede donde entrenará <b class="req">*</b></label><div class="sede-cards" id="sedeCards"></div></div>
       <div class="field full mt-s"><label>Días que puede asistir</label><div class="chips" data-multi="diasDisponibles" data-opts="DIAS_ENTRENO"></div></div>
-      <div class="sub-h">Juego</div>
-      <div class="form-grid">
+      <div class="sub-h solo-jug">Juego</div>
+      <div class="form-grid solo-jug">
         <div class="field"><label>Posición principal <b class="req">*</b></label><select name="posicion" required data-opts="POSICIONES"></select></div>
         <div class="field"><label>Posición alternativa</label><select name="posicion2" data-opts="POSICIONES"></select></div>
         <div class="field"><label>Pie hábil</label><select name="pieHabil"><option value="">Seleccione…</option><option>Derecho</option><option>Izquierdo</option><option>Ambidiestro</option></select></div>
