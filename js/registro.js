@@ -206,15 +206,8 @@
   $('#nextBtn').onclick = () => {
     if (!validStep()) return;
     if (cur === steps.length - 1) {
-      // Se abre la pestaña de WhatsApp en el mismo toque (evita el bloqueo de ventanas emergentes)
-      let w = null; try { w = window.open('', '_blank'); if (w) w.document.write('<p style="font-family:sans-serif;padding:30px;font-size:18px">Enviando soporte al WhatsApp del club…</p>'); } catch (e) { w = null; }
-      submit(w);
+      submit();
     } else show(cur + 1);
-  };
-  $('#previewBtn').onclick = async e => {
-    const b = e.currentTarget; const t = b.textContent; b.disabled = true; b.textContent = 'Generando…';
-    try { const d = buildRecord(false); d.radicado = 'BORRADOR'; await C.PDF.open(d); } catch (er) { console.error(er); UI.toast('No se pudo generar la vista previa', 'err'); }
-    b.disabled = false; b.textContent = t;
   };
   $('#prevBtn').onclick = () => {
     if (cur === 0) { form.classList.add('hidden'); $('#navbar').classList.add('hidden'); $('#intro').classList.remove('hidden'); return; }
@@ -270,30 +263,27 @@
       '📱 Celular: ' + d.celular + '\n' +
       '━━━━━━━━━━━━━━━━\n' +
       'Certifico que diligencié y firmé electrónicamente el *Formulario Oficial de Registro de Socio*, aceptando los estatutos y reglamento, la exoneración de responsabilidad por lesiones y situaciones extradeportivas y la autorización de tratamiento de datos (Ley 1581 de 2012). Firma electrónica conforme a la Ley 527 de 1999.\n\n' +
-      '📎 Adjunto mi formulario firmado en PDF.\n' +
+      '📎 Formulario firmado en PDF: ' + C.PDF.filename(d) + '\n' +
       '🧡💙 *#SomosCalidosos*';
   }
 
-  async function submit(win) {
-    const btn = $('#nextBtn'); btn.disabled = true; btn.textContent = 'Firmando y enviando…';
+  async function submit() {
+    const btn = $('#nextBtn'); btn.disabled = true; btn.textContent = 'Firmando y generando PDF…';
     const d = buildRecord(true);
     d.estado = 'pendiente'; d.origen = 'formulario-web';
     const t = new Date(); d.firmadoEn = t.getTime();
     d.radicado = 'CF11-' + String(t.getFullYear()).slice(2) + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0') + '-' + d.documento.slice(-4);
     d.codigoVerificacion = await verifCode([d.radicado, d.documento, d.firmadoEn, d.firma.length].join('|'));
     d.firmaElectronica = { fecha: d.firmadoEn, codigo: d.codigoVerificacion, dispositivo: navigator.userAgent.slice(0, 160), aceptaciones: C.LEGAL.CLAUSULAS.filter(c => d[c.id]).map(c => c.id) };
+    d.archivoPdf = C.PDF.filename(d);
     try {
       // Versión de prueba (sin Firebase): no se guarda nada, solo se muestra el flujo completo
       if (C.HAS_FB) await C.db.create('socios/' + d.documento, d);
       saved = d; localStorage.removeItem(DRAFT);
       if (C.HAS_FB) try { localStorage.setItem(SENT, JSON.stringify(d)); } catch (e) { }
       done(d);
-      const url = U.waLink(clubPhone, soporteMsg(d));
-      if (win && !win.closed) { win.location.href = url; } else { window.open(url, '_blank'); }
-      $('#sentNote').classList.remove('hidden');
     } catch (e) {
       console.error(e);
-      if (win) try { win.close(); } catch (er) { }
       if (e.code === 'EXISTS') UI.modal({ title: 'Documento ya registrado', size: 'sm', body: '<p class="muted" style="line-height:1.6">El documento <b>' + U.esc(d.documento) + '</b> ya tiene un registro en el club. Si necesita actualizar sus datos, comuníquese con la administración.</p>', actions: [{ label: 'Entendido', cls: 'btn-primary' }] });
       else UI.toast('No se pudo enviar. Revise su conexión e intente de nuevo.', 'err', 5000);
     }
@@ -307,12 +297,30 @@
     $('#doneRad').textContent = d.radicado;
     $('#doneFecha').textContent = fechaFirma(d);
     $('#doneCode').textContent = d.codigoVerificacion;
+    $('#clubNum').textContent = String(clubPhone || '').replace(/^57/, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+    $('#pdfName').textContent = C.PDF.filename(d);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    preparePdf(d);
+  }
+  // El PDF firmado se genera una sola vez, al terminar el proceso, y queda listo para adjuntar
+  let pdfBlob = null;
+  async function preparePdf(d) {
+    pdfBlob = null; $('#waPdfBtn').disabled = true; $('#pdfState').textContent = 'Generando documento firmado…';
+    try {
+      pdfBlob = await C.PDF.blob(d);
+      $('#pdfState').textContent = 'Firmado · ' + Math.max(1, Math.round(pdfBlob.size / 1024)) + ' KB · listo para enviar';
+      $('#waPdfBtn').disabled = false;
+    } catch (e) { console.error(e); $('#pdfState').textContent = 'No se pudo generar. Toque “Descargar”.'; }
   }
   const busy = async (btn, fn) => { const t = btn.innerHTML; btn.disabled = true; btn.innerHTML = 'Generando PDF…'; try { await fn(); } catch (e) { console.error(e); UI.toast('No se pudo generar el PDF', 'err'); } btn.disabled = false; btn.innerHTML = t; };
   $('#pdfBtn').onclick = e => busy(e.currentTarget, () => C.PDF.download(saved));
-  $('#waPdfBtn').onclick = e => busy(e.currentTarget, async () => C.Share.sharePdf(await C.PDF.blob(saved), C.PDF.filename(saved), saved, soporteMsg(saved), clubPhone));
-  $('#waMsgBtn').onclick = () => { window.open(U.waLink(clubPhone, soporteMsg(saved)), '_blank'); $('#sentNote').classList.remove('hidden'); };
+  // Se comparte el archivo ya generado en el mismo toque (requisito del celular para adjuntar archivos)
+  $('#waPdfBtn').onclick = async () => {
+    if (!pdfBlob) return;
+    const ok = await C.Share.sharePdf(pdfBlob, C.PDF.filename(saved), saved, soporteMsg(saved), clubPhone);
+    if (ok) $('#sentNote').classList.remove('hidden');
+  };
+  $('#waMsgBtn').onclick = () => { window.open(U.waLink(clubPhone, soporteMsg(saved)), '_blank'); };
   $('#newBtn').onclick = () => { localStorage.removeItem(SENT); location.reload(); };
 
   // Si ya se envió un registro desde este celular, muestra el soporte

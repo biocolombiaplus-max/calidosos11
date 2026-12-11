@@ -68,7 +68,11 @@
     const file = new File([blob], filename, { type: 'application/pdf' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text, title: filename }); return true; }
-      catch (e) { if (e && e.name === 'AbortError') return false; }
+      catch (e) {
+        if (e && e.name === 'AbortError') return false;
+        // Algunos celulares no aceptan texto + archivo juntos: se reintenta solo con el archivo
+        try { await navigator.share({ files: [file], title: filename }); return true; } catch (e2) { if (e2 && e2.name === 'AbortError') return false; }
+      }
     }
     // Computador: descarga el PDF y abre WhatsApp con el mensaje para adjuntarlo
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();

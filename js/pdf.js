@@ -298,7 +298,7 @@
 
   function filename(s) {
     const n = U.fullName(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
-    return 'Registro_Socio_Calidosos_' + n + '.pdf';
+    return 'Calidosos_F11_' + (s.radicado && s.radicado !== 'BORRADOR' ? s.radicado + '_' : '') + n + '.pdf';
   }
   async function blob(s) { return (await build(s)).output('blob'); }
   async function download(s) { (await build(s)).save(filename(s)); }
